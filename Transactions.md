@@ -4,7 +4,7 @@ Transactions are where Objectify departs most significantly from the patterns se
 
 You should familiarize yourself with the [GAE Transactions](https://developers.google.com/appengine/docs/java/datastore/transactions) documentation.
 
-# Basic Transactions
+## Basic Transactions
 
 A basic transaction looks like this:
 
@@ -25,15 +25,15 @@ Thing th = ofy().transact(new Work<Thing>() {
 
 Note that all pending async operations are automatically completed at the end of a transaction.
 
-## Idempotence
+### Idempotence
 
 **Work MUST be idempotent.**  A variety of conditions, including `ConcurrentModificationException`, can cause a transaction to retry.  If you need to limit the number of times a transaction can be tried, use `transactNew(int, Work)`.
 
-## Cross-Group Transactions
+### Cross-Group Transactions
 
 Objectify requires no special flags to enable cross-group transactions.  If you access more than one entity group in a transaction, the transaction with be an XG transaction.  If you do access only one, it is not.  The standard limit of 5 EGs applies to all transactions.
 
-## Transaction Inheritance
+### Transaction Inheritance
 
 Transaction contexts are inherited.  In this example, the inner `transact()` does **not** start a new transaction:
 
@@ -72,7 +72,7 @@ ofy().transactNew(new VoidWork() {
 
 The old transaction (if present) is suspended for the duration of the new transaction.  After the transaction commits (or rolls back), the original transaction will resume.
 
-## Escaping Transactions
+### Escaping Transactions
 
 There are often times in the middle of a transaction when you would like to make a datastore request outside of a transaction.  Perhaps you wish to make a query without an ancestor(), or perhaps you wish to load an entity without enlisting it in a XG transaction.
 
@@ -93,7 +93,7 @@ ofy().transact(new VoidWork() {
 
 This circumstance doesn't come up often but it does come up.
 
-## Transactions and Caching
+### Transactions and Caching
 
 Starting a transaction creates a new `Objectify` instance with a fresh, empty session cache.  Loads and saves will populate this new instance cache; because of this, entities modified will appear modified after being loaded again within the same transaction.  Unlike the low-level API, the datastore will not appear "frozen in time", although transaction isolation is maintained.
 
@@ -101,7 +101,7 @@ When a transaction successfully commits, its session cache will be copied into t
 
 Transactions integrate correctly with Objectify's global memcache.  Reads and writes bypass the memcache, but a successful commit will reset the memcache value for changed entities.
 
-# execute()
+## execute()
 
 Objectify provides a method designed to facilitate EJB-like behavior:
 
@@ -127,7 +127,7 @@ The `TxnType` enum provides the common [EJB transaction attributes](http://en.wi
 
 You will probably not use this method directly.  However, you can easily use it to build AOP interceptors for Guice and Spring.
 
-# Transactions with Guice
+## Transactions with Guice
 
 Using Guice AOP you can place EJB-like annotations on methods and eliminate all the `new Work<Blah>() {...`} boilerplate:
 
@@ -217,7 +217,7 @@ public static class YourModule extends AbstractModule {
 
 You can find a working example of this in the [Motomapia](http://www.motomapia.com/) sample application.
 
-# Transactions with Spring
+## Transactions with Spring
 
 With Spring AOP transaction management can be implemented as a cross-cutting _aspect_ to be applied to  [point-cuts](http://docs.spring.io/spring/docs/2.0.x/reference/aop.html) in the application.
 

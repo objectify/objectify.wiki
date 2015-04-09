@@ -1,6 +1,6 @@
 # Loading, Saving, and Deleting Data
 
-# The `Objectify` Instance
+## The `Objectify` Instance
 
 All datastore operations begin with an instance of `Objectify`.  An `Objectify` instance holds the complete state of your persistence session:
 
@@ -10,7 +10,7 @@ All datastore operations begin with an instance of `Objectify`.  An `Objectify` 
 
 **An `Objectify` instance should be used from a single thread only.**  It is a cheap throwaway object that represents a session of activity.  Typically you will re-use a single instance through a request, except when you begin transactions.
 
-## Obtaining an `Objectify` Instance
+### Obtaining an `Objectify` Instance
 
 The preferred way to obtain an `Objectify` instance is to call a static method:
 
@@ -43,7 +43,7 @@ ofy().save()...
 
 Consistently using `ofy()` eliminates potential confusion when working with multiple layers of transaction depth.  This will be discussed in more detail in the section on [[Transactions]].
 
-## Altering Parameters
+### Altering Parameters
 
 `Objectify` instances maintain immutable parameter state:
 
@@ -65,7 +65,7 @@ th = shortDeadline.consistency(Consistency.EVENTUAL).load().key(thingKey).now();
 th = shortDeadline.load().key(thingKey).now();    // still has default of STRONG
 ```
 
-## The Session Cache
+### The Session Cache
 
 Each `Objectify` instance holds a cache of entities which have been loaded in that session.  This prevents subsequent loads within that session from needing to go out to the datastore.  The cache holds entity instances and (with the exception of transactions) will consistently return the same actual object instance.
 
@@ -77,7 +77,7 @@ The session cache is always enabled.  If you iterate through large numbers of en
 ofy().clear();
 ```
 
-# Loading
+## Loading
 
 `Objectify` provides a variety of ways to load entities from the datastore.  They all begin with a command chain started by `load()`.  Note that all operations are asynchronous until you manifest an actual entity POJO; all the `Map`, `List`, and `Result` interfaces hide the asynchrony.
 
@@ -110,7 +110,7 @@ Result<Thing> th = ofy().load().type(Thing.class).parent(par).id(123L);
 Map<Long, Thing> ths = ofy().load().type(Thing.class).ids(123L, 456L, 789L);
 ```
 
-## Load Groups
+### Load Groups
 
 When you use [[Ref<?>|Entities#Ref<?>_s]] fields to establish relationships between entities, you can use the `@Load` annotation to automatically retrieve an object graph using the optimal number of batch fetches.  However, you do not always want to load an entire graph.
 
@@ -167,7 +167,7 @@ You can combine required and 'unless', and also specify multiple groups:
 @Load(value={Green.class, Yellow.class}, unless=Red.class) Ref<Other> other;
 ```
 
-# Saving
+## Saving
 
 ```java
 ofy().save().entity(thing1);         // asynchronous
@@ -198,7 +198,7 @@ assert th.id != null;    // Now the id is available
 ```
 
 
-# Deleting
+## Deleting
 
 ```java
 ofy().delete().key(thingKey1);        // asynchronous
@@ -223,7 +223,7 @@ ofy().delete().type(Thing.class).parent(par).ids(123L, 456L, 789L);        // as
 ofy().delete().type(Thing.class).parent(par).ids(123L, 456L, 789L).now();  // synchronous
 ```
 
-# Deferring Operations
+## Deferring Operations
 
 All of the previously mentioned operations invoke datastore operations immediately - including (especially!) the asynchronous ones. This is inconvenient when you may end up conditionally making several changes to an entity. For example, when synchronizing multiple fields of an entity, you typically have to track a 'changed' state:
 

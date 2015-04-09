@@ -8,7 +8,7 @@ The Google App Engine datastore is fundamentally a key/value store.  However, by
 
 This document is not intended to be a comprehensive explanation of queries and indexes; only what you need to know to use Objectify.  You should read and understand the [GAE Documentation For Queries and Indexes](https://developers.google.com/appengine/docs/java/datastore/queries).
 
-# Defining Indexes
+## Defining Indexes
 
 Objectify does **not** index properties by default.  You must explicitly define single-property indexes with the `@Index` annotation:
 
@@ -39,7 +39,7 @@ public class Car {
 }
 ```
 
-# Partial Indexes
+## Partial Indexes
 
 Indexes are expensive to create and maintain.  Writing a new single-property index consumes two datastore write operations (one for the ascending index, one for the descending index).  _Changing_ an index value requires _four_ write operations:  two to delete the old value, and two to write the new one.  With several indexed properties per entity, this adds up fast.
 
@@ -134,7 +134,7 @@ Examine the source code of the `If` classes to see how to construct your own.  M
 
 `If` conditions can be used with `@IgnoreSave` as well.
 
-# Executing Queries
+## Executing Queries
 
 Queries are a type of load() operation:
 
@@ -267,11 +267,11 @@ protected void service(HttpServletRequest request, HttpServletResponse response)
 }
 ```
 
-# Embedded Classes
+## Embedded Classes
 
 The datastore does not natively index properties of `EmbeddedEntity`, the native representation for embedded objects. Objectify works around this by creating synthetic, indexed dot-separated fields in the top-level `Entity`. These fields are only used for queries; they are not used to load your POJO objects.
 
-## Indexing Embedded Classes
+### Indexing Embedded Classes
 
 As with normal entities, all fields within embedded classes are unindexed by default.  You can control this:
 
@@ -312,7 +312,7 @@ If you persist one of these EntityWithComplicatedIndexing objects, you will find
 
 Note that `one.two.delta` is **not** indexed; the annotation on `LevelOne.two` overrides `LevelTwo`'s class default.
 
-## Querying By Embedded Fields
+### Querying By Embedded Fields
 
 For any indexed field, you can query like this:
 

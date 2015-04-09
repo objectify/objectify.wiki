@@ -1,4 +1,6 @@
-# Version 4+
+# Using Maven
+
+## Version 4+
 
 Version 4 and later of Objectify are published in Maven Central.  If you wish to download a jar or check for the latest version number, [view the repository here](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22com.googlecode.objectify%22).
 
@@ -13,7 +15,7 @@ To add Objectify to your Maven project, add this to your `pom.xml`:
   </dependencies>
 ```
 
-# Version 3
+## Version 3
 
 **Note: When Google Code is shut down, this repository will disappear. You will need to build from source. Or upgrade.**
 

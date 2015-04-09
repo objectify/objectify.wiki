@@ -1,16 +1,18 @@
+# Concepts
+
 This is a combined introduction to Objectify and to the App Engine datastore.
 
 So, you want to persist some data.  You've probably looked at the [datastore documentation](http://code.google.com/appengine/docs/java/datastore/overview.html) and thought "crap, that's complicated!"  Entities, query languages, fetch groups, detaching, transactions... hell those things have bloody _lifecycles_!  However, the complexity of JDO is hiding a lot of simplicity under the covers.
 
 The first thing you should do is set aside all your preconceived notions about relational databases.  **The GAE datastore is a key-value store, not an RDBMS**.  In fact, it acts much more like a HashMap that gives you the additional ability to index and query for values.  When you think of the datastore, imagine a persistent HashMap.
 
-# Entities
+## Entities
 
 This document will talk a lot about entities.  An _entity_ is an object's worth of data in the datastore.  Using Objectify, an entity will correspond to a single POJO class you define.  In the datastore, an entity is a HashMap-like object of type Entity.  Conceptually, they are the same.
 
 Since the datastore is conceptually a HashMap of keys to entities, and an entity is conceptually a HashMap of name/value pairs, your mental model of the datastore should be a HashMap of HashMaps!
 
-# Operations
+## Operations
 
 There are only four basic operations in the datastore, and any persistence API must boil operations down to:
 
@@ -25,7 +27,7 @@ Objectify uses slightly different terminology, but is implemented with the four 
   * `delete()` is a delete()
   * `load()` may be a get() or a query(), depending on the request
 
-# Keys
+## Keys
 
 All entities have either a Long **id** or a String **name**, but those values are not unique by themselves.  In the datastore, entities are identified by the id (or name) and a **kind**, which corresponds to the type of object you are storing.  So, to get Car #959 from the datastore, you need to call something equivalent to `get_from_datastore("Car", 959)` (not real code yet).
 
@@ -62,11 +64,11 @@ public static <T> Key<T> create(Key<?> parent, Class<? extends T> kindClass, lon
 
 When you create relationships to other entities in your system, the type of the entity relationship should be `Key`.
 
-# Transactions
+## Transactions
 
 Transactions are the bread-and-butter of most business processing apps, and most RDBMSes have refined the transaction to an art form.  However, GAE's scalable, distributed datastore presents certain challenges which don't exist in a single Postgres instance.  Transactions on GAE are not quite like RDBMS transactions.  Here's what you need to know:
 
-## Entity Groups
+### Entity Groups
 
 When you save() your entity, it gets stored somewhere in a gigantic farm of thousands of machines.  In order to perform an atomic transaction, the datastore requires that all the data that is a part of that atomic transaction live on the same server.  To give you some control over where your data is stored, the datastore has the concept of an **entity group**.
 
@@ -82,7 +84,7 @@ Why not store all your data with a common parent, putting it all in a single ent
 
 It is worth mentioning that the term _parent_ is somewhat misleading.  There is no "cascading delete" in the datastore; if you delete the parent entity it will NOT delete the child entities.  For that matter, you can create child entites with a parent `Key` (or any other key as a member field) that points to a nonexistant entity!  Parent is only important in that it defines entity groups; if you do not need transactions across several entities, you may wish to use a normal nonparent key relationship - even if the entities have a conceptual parent-child relationship.
 
-## Optimistic Concurrency
+### Optimistic Concurrency
 
 When any entity group is changed, a timestamp is written to that group.  The timestamp is for the whole group; it is updated when any entity in that group is written.
 
@@ -99,7 +101,7 @@ This means that transactions on GAE need two behaviors:
 
 Objectify's [[Transactions]] are specifically designed to make this process easy and transparent.  You define your transactions as idempotent lambda expressions (or as close to it as Java gets - anonymous inner classes); Objectify will take care of concurrency failures and retries for you.
 
-## Transaction Limitations
+### Transaction Limitations
 
 When you execute a datastore operation, you will either be in a [transaction](http://code.google.com/appengine/docs/java/datastore/transactions.html) or you will not.  If you execute within a transaction:
 
@@ -109,11 +111,11 @@ When you execute a datastore operation, you will either be in a [transaction](ht
   * There are some quirks at the low-level API:  For example, get()s and query()s will see the datastore "frozen in time" and will not reflect updates even _within the transaction_.  Objectify hides this behavior from you; subsequent fetches will see the same data seen (or updated) previously.
     * Note that since queries are always run inside of GAE, indexes (ie, filtering operations) always appear to be frozen in time - Objectify can't hide this.
 
-## Transactionless
+### Transactionless
 
 If you operate on the datastore without an explicit transaction, each datastore operation is treated like a separate little transaction which is retried separately.  Note that batch operations are **not** transactional; each entity saved in a batch put() is effectively its own little transaction.  If you perform a batch save entities outside of a transaction, it is possible for some to succeed and some to fail.  An exception from the datastore does not indicate that all operations failed.
 
-# Indexes
+## Indexes
 
 When using a  traditional RDBMS, you become accustomed to issuing any ad-hoc SQL query you want and letting the query planner figure out how to obtain the result.  It may take twelve hours to linear scan five tables in the database and sort the 8 gigabyte result set in RAM, but eventually you get your result!  The appengine datastore does NOT work this way.
 

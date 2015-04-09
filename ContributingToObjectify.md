@@ -4,11 +4,11 @@ Interested in helping out with this project?  GREAT!  Here's some advice to get 
 
 Discussions on the [Objectify Google Group](http://groups.google.com/group/objectify-appengine) are often helpful.
 
-# The Repository
+## The Repository
 
 GitHub holds the "official" git repository for Objectify at https://github.com/objectify/objectify
 
-# Check Out And Build
+## Check Out And Build
 
 ```
 git clone git://github.com/objectify/objectify.git
@@ -16,23 +16,23 @@ cd objectify
 mvn package
 ```
 
-# Code Standards
+## Code Standards
 
 Objectify code uses 4-space HARD tabs.  It uses K&R style bracing conventions.  Look at existing source code for an example and follow the pattern.
 
 All code submissions should be well-commented and include TestNG unit tests.
 
-# Running Unit Tests
+## Running Unit Tests
 
 TestNG tests can be run from your IDE.
 
 All tests are expected to pass.
 
-# Submitting Code
+## Submitting Code
 
 Submit pull requests to https://github.com/objectify/objectify
 
-# Welcome Aboard!
+## Welcome Aboard!
 
 The Objectify team is very interested your ideas and submissions.  That said, we are also very picky about what features we include in the core - Objectify is intended to be a thin, convenient layer on top of the low-level datastore API rather than a "kitchen sink" framework.  We are happy to link to related projects from the [[Extensions]] page.
 

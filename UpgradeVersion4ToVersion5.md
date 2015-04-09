@@ -7,7 +7,7 @@ Objectify v5 brings two major changes:
 
 This allows Objectify to offer great new features like polymorphism and lifecycle methods in embedded objects. However, it may require to migrate the structure of existing data.
 
-# Incredibly Important Migration Instructions
+## Incredibly Important Migration Instructions
 
 **IMPORTANT! IMPORTANT! IMPORTANT! IMPORTANT! IMPORTANT! IMPORTANT!**
 
@@ -19,7 +19,7 @@ If you have used `@Embed` or `@EmbedMap` to store data with previous versions of
 
 This will convert embedded structures into the format that Objectify 5 understands.
 
-# V5 Changes
+## V5 Changes
 
 Converting from 4.1 to 5 involves minimal changes:
 

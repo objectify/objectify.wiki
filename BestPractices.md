@@ -1,12 +1,12 @@
 # Best Practices
 
-# Registering Your Entities
+## Registering Your Entities
 
 The first question you will have is "when and how should I register my entity classes?"
 
 Entity POJO classes must be registered before Objectify is actually used. There are many ways to do this, but the most bulletproof is to use a ServletContextListener or an init servlet.
 
-## How NOT To Register Entities
+### How NOT To Register Entities
 
 You might think that you could register an entity as a static initializer for the entity class itself:
 
@@ -27,7 +27,7 @@ things.first().now();    // throws IllegalStateException!
 
 When Objectify tries to reconstitute an object of type ThingA, it won't be able to because the ThingA class will not yet have been loaded and the static initializer will not have been called.  If your application actually does use a ThingA before this query is executed, it will work - and in fact, it may work 99.99% of the time.  But do you really want to hunt down mysterious IllegalStateExceptions 0.01% of the time?
 
-## Automatic Scanning
+### Automatic Scanning
 
 Most J2EE-style frameworks, including Appengine's JDO/JPA system, do classpath scanning and can automatically register classes that have @Entity or other relevant annotations.  This is convenient and could easily be added to Objectify without changing a single source file.  There are, however, several reasons why this isn't part of the core:
 
@@ -41,7 +41,7 @@ Furthermore, classpath scanning costs accumulate.  If you use other tools that p
 
 That said, 3-5s might be reasonable for your specific project.  It should be very easy to add as your own ServletContextListener that calls Reflections and registers the @Entity classes.  Spring and other framework users should examine the [[Extensions]].
 
-# Use Batch Gets Instead of Queries
+## Use Batch Gets Instead of Queries
 
 In SQL, all data lives in tables and is accessed through queries.  It is best not to imagine the Appengine datastore this way - conceptually shift to thinking of the datastore as a key-value store that happens to also let you index and query some values.
 
@@ -51,7 +51,7 @@ Furthermore, a batch get-by-key can be efficiently cached.  Use Objectify's `@Ca
 
 Of course, batch gets and queries are not necessarily fungible operations - but when they are, use a batch get.
 
-# Use Indexes Sparingly
+## Use Indexes Sparingly
 
 Each index adds cost.  There is an up-front cost (two writes per newly-written single-property index; _four_ if you change an index value) plus ongoing storage fees.  For most GAE apps, most of your storage costs will be index data - it grows quickly.
 

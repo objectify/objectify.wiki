@@ -4,7 +4,7 @@ Objectify's write-through memcache can be used directly with the low level API, 
 
 [[Caching]] documents how to use memcache with Objectify; this document assumes you are not using Objectify.  It assumes you are familiar with the [low level API](http://code.google.com/appengine/docs/java/datastore/).
 
-# Introduction
+## Introduction
 
 Objectify's memcache integration provides the `DatastoreService` and `AsyncDatastoreService` interfaces by wrapping the Google-provided objects and adding cache behavior.  By providing these interfaces, memcaching behavior can be added to any code built on top of the low-level API.
 
@@ -22,14 +22,14 @@ What you should know about the cache:
   * Implicit (thread-local) transactions are not supported.  If you start a transaction, you must pass it explicitly into put(), get(), etc.  You can only use the methods without txn parameter outside of all transactions.
   * If you use asynchronous operations, you must install the `AsyncCacheFilter`.
 
-# Setup
+## Setup
 
   1. Add objectify-X.X.X.jar to your project.
   1. Instead of `DatastoreServiceFactory.getDatastoreService()`, use **Caching**`DatastoreServiceFactory.getDatastoreService()`
 
 That's it.
 
-# Cache Expiration
+## Cache Expiration
 
 You can control cache expiration for the `DatastoreService` instance by passing it in to the factory method:
 
@@ -58,7 +58,7 @@ EntityMemcache em = new EntityMemcache("yournamespace", new CacheControl() {
 DatastoreService ds = CachingDatastoreServiceFactory.getDatastoreService(em);
 ```
 
-# Tracking Hits and Misses
+## Tracking Hits and Misses
 
 You can construct an `EntityMemcache` which records cache statistics.
 
