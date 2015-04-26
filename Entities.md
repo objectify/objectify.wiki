@@ -386,9 +386,9 @@ There are two different Key classes in Objectify:
   1. `com.google.appengine.api.datastore.Key`, usually referred to as `Key`
   1. `com.googlecode.objectify.Key`, usually referred to as `Key<?>`
 
-#1 is the native datastore `Key` class used by the low-level API.  It is the "one true Key" because all datastore operations use this type; Objectify always converts to (or from) the native `Key`.  However, because this structure lacks generic type information, it should almost never appear in your code.
+**1** is the native datastore `Key` class used by the low-level API.  It is the "one true Key" because all datastore operations use this type; Objectify always converts to (or from) the native `Key`.  However, because this structure lacks generic type information, it should almost never appear in your code.
 
-#2 is Objectify's generified version of `Key`.  It's much less errorprone to use `Key<Person>` or `Key<Car>`, so you should always use `Key<?>` when you use keys directly.
+**2** is Objectify's generified version of `Key`.  It's much less errorprone to use `Key<Person>` or `Key<Car>`, so you should always use `Key<?>` when you use keys directly.
 
 For all intents and purposes, these structures are equivalent.  For example, these two classes are **identical** in the datastore:
 
