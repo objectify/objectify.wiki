@@ -26,7 +26,7 @@ If you use Maven, or manually maintain your jars, ensure that the file `geronimo
 
 v3 recommended, but did not require the `@Entity` annotation on entities.  You only had to register them.
 
-v4 requires the `@Entity` annotation on all classes which will be registered as entities.
+v4 requires the `@Entity` (or `@Subclass`) annotation on all classes which will be registered as entities.
 
 ## Update annotations
 
