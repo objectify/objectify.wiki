@@ -91,7 +91,7 @@ class Car {
 }
 ```
 
-This will **not** create a foreign key reference! This will _embed_ the `Person` entity in the `Car` entity. The key of the `Person` will be used as the native `Key` stored in the `EmbeddedEntity`. To create relationships between entities, see the later section on [[Relationships]]
+This will **not** create a foreign key reference! This will _embed_ the `Person` entity in the `Car` entity. The key of the `Person` will be used as the native `Key` stored in the `EmbeddedEntity`. To create relationships between entities, see the later section on [Relationships](#relationships).
 
 ### `@Container` fields
 
