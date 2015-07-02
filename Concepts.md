@@ -78,7 +78,7 @@ Note that an entity group is not defined by a _class_, but by an _instance_!  Ea
 
 Within a normal transaction, you can only access data from a single entity group.  If you try to access data from multiple entity groups, you will get an Exception.  This means you must pick your entity groups carefully, usually to correspond to the data associated with a single user.  This is dramatically constraining compared to the RDBMSes you are probably used to, where any piece of data is fair game for a single commit.
 
-GAE does offer the ability to perform cross-group (XG) transactions, and Objectify enables this by default.  Just as each entity group is analogous to a separate database server, an XG transaction is analogous to a two-phase-commit distributed transaction - and this is exactly how it is implemented.  GAE allows you to enlist up to five entity groups in a single transaction, and the more you add the slower it will be.  However, this makes creating robust business logic _dramatically_ easier.
+GAE does offer the ability to perform cross-group (XG) transactions, and Objectify enables this by default.  Just as each entity group is analogous to a separate database server, an XG transaction is analogous to a two-phase-commit distributed transaction - and this is exactly how it is implemented.  GAE allows you to enlist up to twenty-five entity groups in a single transaction, and the more you add the slower it will be.  However, this makes creating robust business logic _dramatically_ easier.
 
 Why not store all your data with a common parent, putting it all in a single entity group?  You can, but it's a bad idea.  Google limits the number of requests per second that can be served by a particular entity group.
 
@@ -88,7 +88,7 @@ It is worth mentioning that the term _parent_ is somewhat misleading.  There is 
 
 When any entity group is changed, a timestamp is written to that group.  The timestamp is for the whole group; it is updated when any entity in that group is written.
 
-When you start a transaction, each entity group you touch (by loading, saving, or deleting, up to the XG limit of 5 groups) is _enlisted_ in the transaction.  You can make as many changes to entities in those groups as you want.  When the transaction is committed, GAE checks the timestamps on all EGs enlisted in the transaction.  If any of those timestamps have changed (because some other transaction updated the EG), the whole transaction is rolled back.  The commit operation will throw a ConcurrentModificationException.
+When you start a transaction, each entity group you touch (by loading, saving, or deleting, up to the XG limit of 25 groups) is _enlisted_ in the transaction.  You can make as many changes to entities in those groups as you want.  When the transaction is committed, GAE checks the timestamps on all EGs enlisted in the transaction.  If any of those timestamps have changed (because some other transaction updated the EG), the whole transaction is rolled back.  The commit operation will throw a ConcurrentModificationException.
 
 This is called "optimistic concurrency" or "optimistic locking" because it (optimistically) assumes that transactions will not interfere with each other and simply detects the case, throwing an error.  The opposite, "pessimistic locking", explicitly locks accessed resources and blocks other transactions who try to access the same resources.
 
@@ -106,7 +106,7 @@ Objectify's [[Transactions]] are specifically designed to make this process easy
 When you execute a datastore operation, you will either be in a [transaction](http://code.google.com/appengine/docs/java/datastore/transactions.html) or you will not.  If you execute within a transaction:
 
   * Each EG you touch via get/put/delete/query enlists that EG in the transaction.
-    * You can enlist up to 5 EGs, but single-EG transactions are fastest
+    * You can enlist up to 25 EGs, but single-EG transactions are fastest
   * Queries must include an ancestor which defines the EG in which to search.  You cannot query _across_ EGs at all, not even in XG transactions.
   * There are some quirks at the low-level API:  For example, get()s and query()s will see the datastore "frozen in time" and will not reflect updates even _within the transaction_.  Objectify hides this behavior from you; subsequent fetches will see the same data seen (or updated) previously.
     * Note that since queries are always run inside of GAE, indexes (ie, filtering operations) always appear to be frozen in time - Objectify can't hide this.
