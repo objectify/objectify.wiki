@@ -15,7 +15,7 @@
     * [[Upgrading v4 to v5|UpgradeVersion4ToVersion5]]
     * [[Upgrading v3 to v4|UpgradeVersion3ToVersion4]]
   * [[Examples]]
-  * [API Javadoc](http://www.javadochub.com/doc/com.googlecode.objectify/objectify)
+  * [API Javadoc](http://www.javadoc.io/doc/com.googlecode.objectify/objectify)
   * [[Release Notes|ReleaseNotes]]
   * [[Best Practices|BestPractices]]
   * [[Frequently Asked Questions|FrequentlyAskedQuestions]]
