@@ -1,14 +1,11 @@
 # Release Notes
 
-## 5.1.6-beta-1
-2015-08-08
+## 5.1.6
+2015-08-09
 
   * `Objectify.transactNew(count, work)` was documented as # of tries but behaved as # of retries. Behavior now reflects documentation - # of tries.
   * Added missing overload for `Query.filterKey(Object)`
-
-The biggest change, and why this is a beta release:
-
-  * Only one layer of fetching is performed asynchronously. All subsequent loads (via @Load annotations) are performed synchronously, rather than asynchronously as in prior versions. This eliminates a rare edge case that can produce spurious 'transaction closed' exceptions during transaction collisions.
+  * In transactions, only the first layer of fetching is performed asynchronously. All subsequent loads (via @Load annotations) are performed synchronously when the first layer of entities are materialized. This eliminates a rare edge case that produced spurious 'transaction closed' exceptions during transaction collisions. Outside of transactions, all fetches are performed asynchronously as normal.
 
 ## 5.1.5
 2015-02-04
