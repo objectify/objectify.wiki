@@ -16,6 +16,10 @@ cd objectify
 mvn package
 ```
 
+## Lombok
+
+You will need the lombok plugin for your IDE. Visit https://projectlombok.org/ for more details. This is a build-time dependency only.
+
 ## Code Standards
 
 Objectify code uses 4-space HARD tabs.  It uses K&R style bracing conventions.  Look at existing source code for an example and follow the pattern.
