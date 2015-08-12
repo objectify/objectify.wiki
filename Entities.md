@@ -124,8 +124,6 @@ All embedded objects (both @Entity classes and vanilla classes) are stored as `E
 
 GAE does not natively support indexing of `EmbeddedEntity` fields. To allow you to query on embedded data, Objectify creates synthetic index properties in the top-level Entity objects. These are dot-separated property names used only for queries; they are not used to load your POJO objects.
 
-Unfortunately, the GAE Datastore Viewer currently shows `EmbeddedEntity` objects and collections of `EmbeddedEntity` objects as opaque blobs. Please [star this issue](https://code.google.com/p/googleappengine/issues/detail?id=10737).
-
 ## Collections
 
 Collections and arrays are embedded normally, and can contain nested classes. You are encouraged to initialize collections in your constructor:
