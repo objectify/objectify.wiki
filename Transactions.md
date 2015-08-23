@@ -31,7 +31,7 @@ Note that all pending async operations are automatically completed at the end of
 
 ### Cross-Group Transactions
 
-Objectify requires no special flags to enable cross-group transactions.  If you access more than one entity group in a transaction, the transaction with be an XG transaction.  If you do access only one, it is not.  The standard limit of 5 EGs applies to all transactions.
+Objectify requires no special flags to enable cross-group transactions.  If you access more than one entity group in a transaction, the transaction with be an XG transaction.  If you do access only one, it is not.  The standard limit of 25 EGs applies to all transactions.
 
 ### Transaction Inheritance
 
