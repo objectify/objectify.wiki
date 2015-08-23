@@ -154,7 +154,7 @@ Arrays cannot be initialized in this manner.
 
 ### Maps
 
-Objectify will store a `Map<String, ?>` as an `EmbeddedEntity` in the datastore. As with `EmbeddedEntity` property names, the key must be a String:
+Objectify will store a `Map<String, ?>` as an `EmbeddedEntity` in the datastore:
 
 ```java
 import com.googlecode.objectify.annotation.Entity;
@@ -199,7 +199,7 @@ class Car {
 }
 ```
 
-Because it is commonly useful, Objectify provides `@com.googlecode.objectify.stringifier.KeyStringifier` which automatically converts between `@Key<?>` and its web-safe string representation.
+Objectify automatically detects and stringifies `Key<?>` and `Enum`, so you don't need to explicitly specify a `Stringifier` for these types. `Key<?>` is converted to the web safe string representation.
 
 ### `@Mapify`
 
