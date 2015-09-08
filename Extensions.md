@@ -7,7 +7,7 @@ if/when these projects are migrated elsewhere due to Google Code's demise:
 
 The objectify-appengine-spring plugin integrates Objectify with Spring, providing automatic classpath scanning.
 
-http://code.google.com/p/objectify-appengine-spring/
+https://github.com/marceloverdijk/objectify-appengine-spring
 
 ## Gaelyk and Groovy
 
