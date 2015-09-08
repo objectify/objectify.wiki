@@ -112,7 +112,7 @@ Map<Long, Thing> ths = ofy().load().type(Thing.class).ids(123L, 456L, 789L);
 
 ### Load Groups
 
-When you use [[Ref<?>|Entities#Ref<?>_s]] fields to establish relationships between entities, you can use the `@Load` annotation to automatically retrieve an object graph using the optimal number of batch fetches.  However, you do not always want to load an entire graph.
+When you use [[`Ref<?>`|Entities#refs]] fields to establish relationships between entities, you can use the `@Load` annotation to automatically retrieve an object graph using the optimal number of batch fetches.  However, you do not always want to load an entire graph.
 
 Objectify provides _load groups_, inspired by Jackson's [Json Views](http://wiki.fasterxml.com/JacksonJsonViews).  Here is the simplest usage:
 
