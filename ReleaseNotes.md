@@ -1,5 +1,10 @@
 # Release Notes
 
+## 5.1.7
+2015-08-30
+
+  * Classes marked `@Entity` which are stored embedded are allowed to have null keys. Previously, any `@Id Long` fields had to be populated with a real value. Now they are allowed to be null, which will leave the underlying `EmbeddedEntity` with a null key. The underlying datastore allows this. Note that unlike with top level entities, saving a null `@Id` does NOT autogenerate an id.
+
 ## 5.1.6
 2015-08-09
 
