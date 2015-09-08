@@ -25,7 +25,7 @@ What you should know about the cache:
 ## Setup
 
   1. Add objectify-X.X.X.jar to your project.
-  1. Instead of `DatastoreServiceFactory.getDatastoreService()`, use **Caching**`DatastoreServiceFactory.getDatastoreService()`
+  1. Instead of `DatastoreServiceFactory.getDatastoreService()`, use `CachingDatastoreServiceFactory.getDatastoreService()`.
 
 That's it.
 
