@@ -1,5 +1,10 @@
 # Release Notes
 
+## 5.1.8
+2015-09-12
+
+  * Relaxes requirement that a class have the `@Entity` annotation to be used to create a `Key<?>`. The kind will be the simplename of that class. Registered POJO entity classes still require the `@Entity` annotation; this only affects key creation.
+
 ## 5.1.7
 2015-08-30
 
