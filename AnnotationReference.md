@@ -133,7 +133,7 @@ class Employee {
   * Placed on entity fields of type `Ref<?>`
   * Causes the referenced entity to be loaded automatically
   * Load groups can be specified to limit when loading occurs
-  * See [[Relationships|Entities#Relationships]]
+  * See [[Relationships|Entities#relationships]]
 
 ### @com.googlecode.objectify.annotation.Mapify
   * TODO: This needs some explanation.
