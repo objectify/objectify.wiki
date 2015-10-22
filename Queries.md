@@ -187,7 +187,7 @@ Iterable<Car> query = ofy().load().type(Car.class).filter("vin >", "123456789");
 Iterable<Car> cars = ofy().load().type(Car.class).filter("vin >", "123456789").iterable();
 ```
 
-## Polymoprhism
+## Polymorphism
 
 Queries are polymorphic.  However, you must index `@Subclass` as described in [[Entity Polymorphism|Entities#Native_Representation]]:
 
