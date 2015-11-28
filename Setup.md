@@ -68,7 +68,8 @@ dependencies {
   compile 'com.google.appengine:appengine-endpoints-deps:1.9.18'
   **compile 'com.googlecode.objectify:objectify:X.X.X'**
   compile 'javax.servlet:servlet-api:2.5'
-}```
+}
+```
 
 X.X.X denotes the version of the Objectify you are using.
 
