@@ -61,7 +61,8 @@ Hint: You will find the WEB-INF directory under the backend (appengine) module
 
 * Modify the **build.gradle** file...find the **dependencies** section first
 
-```dependencies {
+```xml
+dependencies {
   appengineSdk 'com.google.appengine:appengine-java-sdk:1.9.18'
   compile 'com.google.appengine:appengine-endpoints:1.9.18'
   compile 'com.google.appengine:appengine-endpoints-deps:1.9.18'
