@@ -66,7 +66,7 @@ dependencies {
   appengineSdk 'com.google.appengine:appengine-java-sdk:1.9.18'
   compile 'com.google.appengine:appengine-endpoints:1.9.18'
   compile 'com.google.appengine:appengine-endpoints-deps:1.9.18'
-  **compile 'com.googlecode.objectify:objectify:X.X.X'**
+  compile 'com.googlecode.objectify:objectify:X.X.X'
   compile 'javax.servlet:servlet-api:2.5'
 }
 ```
