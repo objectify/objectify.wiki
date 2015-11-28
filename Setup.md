@@ -53,21 +53,21 @@ More details can be found in [this stackoverflow question](http://stackoverflow.
 
 ## Android Studio Setup
 
-1. Copy the jar files as indicated in the "**Add `objectify.jar` and `guava.jar` to your project**" section
+* Copy the jar files as indicated in the "**Add `objectify.jar` and `guava.jar` to your project**" section
 
 Hint: You will find the WEB-INF directory under the backend (appengine) module
 
-2. Follow instruction in the **Enable `ObjectifyFilter` for your requests** section
+* Follow instruction in the **Enable `ObjectifyFilter` for your requests** section
 
-3. Modify the **build.gradle** file...find the **dependencies** section first
+* Modify the **build.gradle** file...find the **dependencies** section first
 
-dependencies {
+```dependencies {
   appengineSdk 'com.google.appengine:appengine-java-sdk:1.9.18'
   compile 'com.google.appengine:appengine-endpoints:1.9.18'
   compile 'com.google.appengine:appengine-endpoints-deps:1.9.18'
   **compile 'com.googlecode.objectify:objectify:X.X.X'**
   compile 'javax.servlet:servlet-api:2.5'
-}
+}```
 
 X.X.X denotes the version of the Objectify you are using.
 
