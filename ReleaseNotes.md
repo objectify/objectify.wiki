@@ -1,5 +1,12 @@
 # Release Notes
 
+## 5.1.9
+2015-11-08
+
+  * With a few exceptions, @Load annotations no longer produce load effects in transactions. This reduces the tendency of @Load to bring in unwanted entity groups. Within transactions, @Parent relationships and @Load with explicitly activated groups will still force loading.
+  * Deferred saves within @OnSave methods now work properly.
+  * `execute(TxnType.REQUIRES_NEW)` now starts a new transaction like it's supposed to
+
 ## 5.1.8
 2015-09-12
 
