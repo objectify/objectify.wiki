@@ -21,7 +21,7 @@ public class Car {
     String vin;
     int color;
     byte[] rawData;
-    @Ignore irrelevant;
+    @Ignore int irrelevant;
 
     private Car() {}
     
