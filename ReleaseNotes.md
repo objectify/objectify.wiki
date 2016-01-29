@@ -1,5 +1,10 @@
 # Release Notes
 
+## 5.1.10
+2016-01-28
+
+  * Added `ofy().transact(Runnable)` overload for Java8/retrolambda users
+
 ## 5.1.9
 2015-11-08
 
