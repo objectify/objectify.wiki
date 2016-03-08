@@ -1,5 +1,10 @@
 # Release Notes
 
+## 5.1.11
+2016-03-07
+
+  * `ShortBlob` properties are automatically converted to `byte[]` fields. `byte[]` fields are still saved as `Blob`.
+
 ## 5.1.10
 2016-01-28
 
