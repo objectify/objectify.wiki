@@ -41,7 +41,7 @@ This step is optional, but will help prevent you from typing `ObjectifyService.o
 
 Eclipse does not automatically add static imports when you Organize Imports.  By default, it won't even complete static imports when you type _`ofy`[cmd-space]_.  If you want to save yourself a lot of typing, add a "Favorite" static import for `ObjectifyService.ofy()`.
 
-Visit **Window » Preferences » Java » Editor » Content Assist » Favorites** and add:
+Visit **Window » Preferences » Java » Editor » Content Assist » Favorites** and add this new member:
 
 ```
 com.googlecode.objectify.ObjectifyService.ofy
