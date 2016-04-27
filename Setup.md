@@ -51,28 +51,35 @@ Now, when you type _`ofy`[cmd-space]_, Eclipse will add a static import for you.
 
 More details can be found in [this stackoverflow question](http://stackoverflow.com/questions/288861/eclipse-optimize-imports-to-include-static-imports).
 
-## Android Studio Setup
+## Android Studio Setup 2.0
+Hint: In Android Studio IDE switch from Android View to Project Files View (left bar on top of file structure). You will find the WEB-INF directory under the backend (appengine) module
 
-* Copy the jar files as indicated in the "**Add `objectify.jar` and `guava.jar` to your project**" section
+* Follow instruction in the **Enable `ObjectifyFilter` for your requests** section (web.xml file).
 
-Hint: You will find the WEB-INF directory under the backend (appengine) module
-
-* Follow instruction in the **Enable `ObjectifyFilter` for your requests** section
-
-* Modify the **build.gradle** file...find the **dependencies** section first
+* Modify the **build.gradle** file...find the **dependencies** 
 
 ```xml
 dependencies {
-  appengineSdk 'com.google.appengine:appengine-java-sdk:1.9.18'
-  compile 'com.google.appengine:appengine-endpoints:1.9.18'
-  compile 'com.google.appengine:appengine-endpoints-deps:1.9.18'
-  compile 'com.googlecode.objectify:objectify:X.X.X'
-  compile 'javax.servlet:servlet-api:2.5'
+    appengineSdk 'com.google.appengine:appengine-java-sdk:1.9.28'
+    //com/google/appengine/api/datastore/AsyncDatastoreService
+    //Caused by: java.lang.NoClassDefFoundError: com/google/appengine/api/datastore/AsyncDatastoreService
+    //at com.googlecode.objectify.ObjectifyService.<clinit>(ObjectifyService.java:21) 
+    compile 'com.google.appengine:appengine-endpoints:1.9.28' //add this line to avoid upper comment
+    compile 'com.google.appengine:appengine-endpoints-deps:1.9.28' //works also without this line
+    compile 'javax.servlet:servlet-api:2.5'
+    compile fileTree(include: ['*.jar'], dir: 'libs')
+    compile 'com.google.guava:guava:19.0'//add this
+    compile 'com.googlecode.objectify:objectify:5.1.12'  //works with ObjectifyFilter in web.xml
+    //compile 'com.googlecode.objectify:objectify:5.0.5' //works without ObjectifyFilter in web.xml
+    //compile 'com.googlecode.objectify:objectify:4.1.3' //works without ObjectifyFilter in web.xml
 }
 ```
+Change com.googlecode.objectify:objectify:5.1.12 with com.googlecode.objectify:objectify:X.X.X the version of the Objectify you are using.
 
-X.X.X denotes the version of the Objectify you are using.
+Hint:After Project Sync, Build->Clean Project then
+after Backend Run (local), check in file explorer your project data structure YourProject\backend\build\exploded-app\WEB-INF\lib if it contains right dependency jars.
 
+Hint: You don't need to copy jar files manually and making lib map under WEB-INF (gradle will do it for you).
 ## Building Objectify From Source
 
 If you would like to build Objectify from source, see [[ContributingToObjectify]].
