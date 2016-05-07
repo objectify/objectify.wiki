@@ -39,7 +39,7 @@ class Employee {
    Office[] offices;
 
    // Whatever gets put here will be serialized out and back (and cannot be filtered)
-   @Seralize Object misc;
+   @Serialize Object misc;
 
    @OnLoad void onLoad() { /* do something after load */ }
    @OnSave void onSave() { /* do something before persisting */ }
