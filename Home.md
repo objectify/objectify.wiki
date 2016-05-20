@@ -1,6 +1,6 @@
 # Introduction to Objectify
 
-Objectify is a Java data access API specifically designed for the Google App Engine datastore.  It's goals are to:
+Objectify is a Java data access API specifically designed for the Google App Engine datastore.  Its goals are to:
 
   * Be easy to learn and understand.
   * Support all native datastore features in an intuitive, human-friendly way.
