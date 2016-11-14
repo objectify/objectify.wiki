@@ -48,7 +48,7 @@ In Objectify, you define your object as a Java class with a mandatory identifier
 Map<Key<Object>, Object> lotsOfThings = ofy().load().keys(carKey, airplaneKey, chairKey, personKey, yourMamaKey);
 ```
 
-Actually, I lied again.  We don't force you to create keys by hand all the time.  There is a convenient shorthand for the very common case of loading a single type of object, but don't forget that this is really just creating an `Key` and get()ing it under the covers!
+Actually, I lied again.  We don't force you to create keys by hand all the time.  There is a convenient shorthand for the very common case of loading a single type of object, but don't forget that this is really just creating a `Key` and get()ing it under the covers!
 
 ```
 Car c = ofy().load().type(Car.class).id(959).now();
