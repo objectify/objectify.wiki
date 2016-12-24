@@ -1,5 +1,21 @@
 # Release Notes
 
+## 5.1.14
+2016-12-23
+
+  * Ensure lifecycle events are fired in `ofy().load().fromEntity()`
+  * Support fields of type `Number`
+
+## 5.1.13
+2016-05-25
+
+  * Fixed bug causing collection fields to be ignored if they contain an empty nested subcollection.
+
+## 5.1.12
+2016-03-17
+
+  * User code can now attach arbitrary data to transaction contexts through the `TransactionImpl.bag` property.
+
 ## 5.1.11
 2016-03-07
 
