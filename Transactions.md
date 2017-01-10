@@ -43,7 +43,7 @@ public void doSomeWork() {
         public void vrun() {
             doSomeMoreWork();
         }
-    }
+    });
 }
 
 public void doSomeMoreWork() {
@@ -52,7 +52,7 @@ public void doSomeMoreWork() {
             // When called from doSomeWork(), executes in the original transaction context
             // When called from outside a transaction, executes in a new transaction
         }
-    }
+    });
 }
 ```
 
