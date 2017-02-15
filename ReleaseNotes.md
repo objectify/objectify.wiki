@@ -1,5 +1,10 @@
 # Release Notes
 
+## 5.1.15
+2017-02-15
+
+  * Expose constructor for `EntityMemcache` which allows `MemcacheServiceFactory` to be passed in. No behavioral changes.
+
 ## 5.1.14
 2016-12-23
 
