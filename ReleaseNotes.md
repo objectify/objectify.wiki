@@ -1,5 +1,10 @@
 # Release Notes
 
+## 5.1.16
+2017-03-16
+
+  * Add `ofy().mandatoryTransactions(true)` to force users to create a transaction context for any save() or delete() operations. A useful defensive check.
+
 ## 5.1.15
 2017-02-15
 
