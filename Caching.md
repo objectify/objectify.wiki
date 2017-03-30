@@ -57,7 +57,7 @@ What you should know about the global cache:
   * The global cache works in concert with the session cache.
     * Remember:  The session cache caches entity Java object instances, the global cache caches entity data.
 
-Objectify's global cache provides near-transactional consistency with the datastore, even under heavy contention.  There is still, however, one circumstance in which the cache could go out of synchronization with the datastore: If your requests are cut off by DeadlineExceededException.
+Objectify's global cache provides near-transactional consistency with the datastore, even under heavy contention.  **However**, there are still circumstances in which the cache can get out of sync: your requests could be cut off (ie `DeadlineExceededException`) or the memcache service could become unavailable during writes. Objectify will attempt retries but cannot 100% guarantee consistency. If you are concerned about cache consistency, apply a short `expirationSeconds` or avoid `@Cache` altogether.
 
 You can also use this cache with the Low Level API directly; see MemcacheStandalone.
 
