@@ -69,12 +69,12 @@ dependencies {
     compile 'javax.servlet:servlet-api:2.5'
     compile fileTree(include: ['*.jar'], dir: 'libs')
     compile 'com.google.guava:guava:19.0'//add this
-    compile 'com.googlecode.objectify:objectify:5.1.12'  //works with ObjectifyFilter in web.xml
+    compile 'com.googlecode.objectify:objectify:5.1.17'  //works with ObjectifyFilter in web.xml
     //compile 'com.googlecode.objectify:objectify:5.0.5' //works without ObjectifyFilter in web.xml
     //compile 'com.googlecode.objectify:objectify:4.1.3' //works without ObjectifyFilter in web.xml
 }
 ```
-Change com.googlecode.objectify:objectify:5.1.12 with com.googlecode.objectify:objectify:X.X.X the version of the Objectify you are using.
+Change com.googlecode.objectify:objectify:5.1.17 with com.googlecode.objectify:objectify:X.X.X the version of the Objectify you are using.
 
 Hint:After Project Sync, Build->Clean Project then
 after Backend Run (local), check in file explorer your project data structure YourProject\backend\build\exploded-app\WEB-INF\lib if it contains right dependency jars.
