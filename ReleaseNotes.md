@@ -1,5 +1,15 @@
 # Release Notes
 
+## 5.1.18
+2017-06-28
+
+  * At some point the max char limit for a String in the datastore was raised from 500 to 1500. Objectify's autoconvert-to-Text code now reflects this new higher limit.
+
+## 5.1.17
+2017-04-09
+
+  * Optimized performance of query `list()`; async query was not being kicked off until first element accessed, which means it wasn't actually async at all. `iterable()` still has this undesirable behavior, although `iterator()` is properly async.
+
 ## 5.1.16
 2017-03-16
 
