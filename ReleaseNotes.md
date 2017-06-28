@@ -1,5 +1,10 @@
 # Release Notes
 
+## 5.1.19
+2017-06-28
+
+  * Fixed performance bug causing memcache operations even for non-cacheable entities.
+
 ## 5.1.18
 2017-06-28
 
