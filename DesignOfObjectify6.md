@@ -60,3 +60,6 @@ Of course, preserve and deprecate the old versions.
 
 ### Memcache
 This is just a placeholder - there's not really anything to do here yet. Objectify's memcache integration is already a separate layer; this will be removed/disabled. It can be restored when Google publishes a memcache service.
+
+### Documentation
+The docs are gonna have to change. Yup.
