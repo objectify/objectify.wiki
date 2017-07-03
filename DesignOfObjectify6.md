@@ -26,6 +26,8 @@ A number of Objectify's tests directly interact with Low-Level API objects; thes
 
 Tests for behavior that are not supported by the new SDK (eg memcache, async) will need to be removed/archived.
 
+While doing this work, might as well convert to Junit5/AssertJ.
+
 ### Bye Bye Async
 Objectify's codebase is heavily based on asynchronous Futures. The performance optimizations afforded by this come at a cost - enormous complexity. This complexity discourages outside contributions and slows the pace of development, especially with a part-time maintainer who has to swap all that context back in every few months.
 
