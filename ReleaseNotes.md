@@ -1,5 +1,10 @@
 # Release Notes
 
+## 5.1.20
+2017-07-03
+
+  * Fixed bug in autoconversion of long unicode strings to Text, introduced in v5.1.18. The conversion limit is 1500 *bytes* not characters.
+
 ## 5.1.19
 2017-06-28
 
