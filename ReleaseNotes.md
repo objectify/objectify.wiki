@@ -1,5 +1,10 @@
 # Release Notes
 
+## 5.1.21
+2017-07-06
+
+  * Fixed issue causing the `alsoLoad` attribute of the `@Subclass` annotation to be ignored.
+
 ## 5.1.20
 2017-07-03
 
