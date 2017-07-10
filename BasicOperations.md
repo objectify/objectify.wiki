@@ -167,6 +167,27 @@ You can combine required and 'unless', and also specify multiple groups:
 @Load(value={Green.class, Yellow.class}, unless=Red.class) Ref<Other> other;
 ```
 
+### `@Load` and Transactions
+The datastore limits you to 25 entity groups in a single transaction. Because of this, Objectify generally does *not* obey `@Load` instructions when executing in a transaction (think of it as "load unless in a transaction"). There are two exceptions:
+
+ * `@Load` on `@Parent` refs will load the parent entity. This does not expand the number of entity groups and so is safe.
+ * `@Load` with an explicitly activated load group will load the entity. If you ask for it, you get it.
+
+An example for clarity:
+
+```java
+class Thing {
+    /** Will be loaded in a transaction */
+    @Load @Parent Ref<Other> parent;
+
+    /** Will NOT be loaded in a transaction */
+    @Load Ref<Other> other2;
+
+    /** Will be loaded in a transaction IFF ofy().load().group(Somegroup.class) specified */
+    @Load(Somegroup.class) Ref<Other> other3;
+}
+```
+
 ## Saving
 
 ```java
