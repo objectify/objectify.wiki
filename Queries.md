@@ -260,7 +260,7 @@ protected void service(HttpServletRequest request, HttpServletResponse response)
     }
 
     if (continu) {
-        Cursor cursor = iterator.getStartCursor();
+        Cursor cursor = iterator.getCursor();
         Queue queue = QueueFactory.getDefaultQueue();
         queue.add(url("/pathToThisServlet").param("cursor", cursor.toWebSafeString()));
     }
