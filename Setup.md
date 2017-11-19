@@ -21,6 +21,15 @@ Objectify requires a filter to clean up any thread-local transaction contexts an
 </filter-mapping>
 ```
 
+If you are using something >= `Servlet API 3.0` (without `web.xml`), you can provide a WebFilter with the following code:
+```java
+import javax.servlet.annotation.WebFilter;
+import com.googlecode.objectify.ObjectifyFilter;
+
+@WebFilter(urlPatterns = {"/*"})
+public class ObjectifyWebFilter extends ObjectifyFilter {}
+```
+
 ### Guice Alternative
 
 If you use Guice, you don't use web.xml to define filters.  Add this to your servlet module:
