@@ -36,3 +36,5 @@ Objectify v6 attempts to preserve as much of the public API surface of v5 as pos
  * The datastore no longer throws `ConcurrentModificationException` on collision failure. That's good; it was a bad idea to repurpose an existing exception. Instead it now throws a generic `DatastoreException` with a message like "too much contention on these datastore entities". Objectify inspects the message text to determine retries -- Google, please make this a typed exception.
 
  * The new SDK has a quirk when saving list properties. If some values are indexed and others aren't, the indexed ones get reordered to the front of the list. To work around this behavior, whenever Objectify detects a heterogenously-indexed list, it forces everything in the list to be indexed.
+
+ * Nearly every internal API in Objectify has changed in some way, including the `Translator` APIs. If it isn't obvious what you need to do, ask on the Objectify google group.
