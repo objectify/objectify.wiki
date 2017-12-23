@@ -1,5 +1,10 @@
 # Release Notes
 
+## 6.0a1
+2017-12-23
+
+This is the first version of Objectify that works with the new Google Cloud SDK. A list of changes is being maintained here: https://github.com/objectify/objectify/wiki/UpgradeVersion5ToVersion6
+
 ## 5.1.21
 2017-07-06
 
