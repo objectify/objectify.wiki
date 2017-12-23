@@ -29,8 +29,6 @@ Objectify v6 attempts to preserve as much of the public API surface of v5 as pos
 
  * The underlying SDK does not have a query `count()` operation. Objectify simulates this by issuing a keys-only query and counting the keys. This might perform differently from the old SDK; then again, the old SDK was probably just doing this behind the scenes (only Google knows for sure).
 
- * There may be some odd behavior of projection queries. eg, `ProjectionEntity.getTimestamp()` has a lot of special logic that we never see because Objectify always uses `getValue()`. TODO: make more tests around this and come up with a solution.
-
  * The old SDK did not save empty lists (it just ignored them). The new SDK does save empty lists. This doesn't matter a whole lot when working with POJOs but if you are using Objectify and the low-level APIs simultaneously you may notice the difference.
 
  * The datastore no longer throws `ConcurrentModificationException` on collision failure. That's good; it was a bad idea to repurpose an existing exception. Instead it now throws a generic `DatastoreException` with a message like "too much contention on these datastore entities". Objectify inspects the message text to determine retries -- Google, please make this a typed exception.
