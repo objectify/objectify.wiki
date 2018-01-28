@@ -48,8 +48,8 @@ That's it!  Objectify will utilize the memcache service to reduce read load on t
 What you should know about the global cache:
 
   * The fields of your entity are cached, not your POJO class itself.  Your entity objects will not be serialized (although any @Serialized fields will be).
-  * Only get-by-key, save(), and delete() interact with the cache.  Query operations are not cached.
-  * Writes will "write through" the cache to the datastore.  Performance is only improved on read-heavy applications.
+  * Only get-by-key, `save()`, and `delete()` interact with the cache.  Query operations are not cached.
+  * Writes (`save()` and `delete()`) clear cache entries. Loads read and (on miss) populate the cache.  Performance is only improved on read-heavy applications.
   * Negative results are cached as well as positive results.
   * Transactional reads bypass the cache.  Only successful commits modify the cache.
   * You can define an expiration time for each entity in the annotation: `@Cache(expirationSeconds=600)`.  By default entities will be cached until memory pressure (or an 'incident' in the datacenter) evicts them.
