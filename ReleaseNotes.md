@@ -1,5 +1,10 @@
 # Release Notes
 
+## 5.1.22
+2018-01-29
+
+ * POJOs fields with the `@Serialize` annotation now load correctly even when the underlying data type is `ShortBlob`. This can happen if you write the data outside of Objectify.
+
 ## 6.0a1
 2017-12-23
 
