@@ -6,7 +6,9 @@ If you are using [[Maven|MavenRepository]], all necessary transitive dependencie
 
 ## Initialize the `ObjectifyService` (required for v6+)
 
-Call `ObjectifyService.init()` in the bootstrap of your application; a servlet context listener is ideal. This is also a great place to register your POJO entity classes.
+Call `ObjectifyService.init()` in the bootstrap of your application; a servlet context listener is ideal. The default `init()` will connect to the default `DatastoreService` configured for your environment, using Google's default discovery rules. If you need custom connection logic (or wish to enable the memcache service), construct an `ObjectifyFactory` and pass it to `init()`. See the constructor javadoc for `ObjectifyFactory` for more information.
+
+This is also a great place to register your POJO entity classes.
 
 ```xml
 <listener>
@@ -16,7 +18,7 @@ Call `ObjectifyService.init()` in the bootstrap of your application; a servlet c
 ```java
 public class YourBootstrapper implements ServletContextListener {
 	public void contextInitialized(ServletContextEvent event) {
-		ObjectifyService.init();   // possibly passing in a custom ObjectifyFactory
+		ObjectifyService.init();
                 ObjectifyService.register(YourEntity.class);
 		// etc...
 	}
