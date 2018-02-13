@@ -24,11 +24,11 @@ You will need the lombok plugin for your IDE. Visit https://projectlombok.org/ f
 
 Objectify code uses 4-space HARD tabs.  It uses K&R style bracing conventions.  Look at existing source code for an example and follow the pattern.
 
-All code submissions should be well-commented and include TestNG unit tests.
+All code submissions should be well-commented and include Junit5 unit tests.
 
 ## Running Unit Tests
 
-TestNG tests can be run from your IDE.
+Junit5 tests can be run from your IDE.
 
 All tests are expected to pass.
 
