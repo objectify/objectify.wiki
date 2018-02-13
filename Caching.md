@@ -30,6 +30,8 @@ When the transaction commits, the contents of the transaction's session cache ar
 
 ## Global Cache
 
+**Objectify v6, see below**
+
 Objectify can cache your entity data globally in the appengine memcache service for improved read performance.  This cache is shared by all running instances of your application and can both improve the speed and reduce the cost of your application.  Memcache requests are free and typically complete in a couple milliseconds.  Datastore requests are metered and typically complete in tens of milliseconds.
 
 The global cache is enabled by default, however you must still annotate your entity classes with `@Cache` to make them cacheable:
@@ -92,3 +94,19 @@ ofy().load().type(Thing.class).hybrid(false);
 // Typeless queries are not hybridized by default since we don't know if they are cacheable:
 ofy().load().ancestor(parent).hybrid(true);
 ```
+
+### Caching With Objectify v6+
+
+Memcache was built into the old App Engine SDK used by Objectify v5 and prior. In the Google Cloud SDK used by Objectify v6+, memcached is a separate service which uses the native memcached wire protocol. Objectify supports this by using the spymemcached java client.
+
+If you have a memcached server available, you can initialize the `ObjectifyService` with a custom `ObjectifyFactory` like this:
+
+```java
+ObjectifyService.init(new ObjectifyFactory(mySpymemcachedClient));
+```
+
+See the Spymemcached documentation for how to properly construct a memcached client.
+
+If you do not explicitly provide a memcached client, memcache is disabled in Objectify.
+
+This documentation will expand if/when Google offers a memcached service for Cloud SDK customers.
