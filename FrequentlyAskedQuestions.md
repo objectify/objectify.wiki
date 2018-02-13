@@ -2,15 +2,13 @@
 
 ## Can I use Objectify from a GAE Flexible Runtime?
 
-Sort of. A little background:
+Yes. Use Objectify v6.
 
-For most of the history of GAE there were only Standard Runtimes. These launch one JVM per instance and connect to GAE services through a special interface called an ApiProxy. Objectify uses this ApiProxy.
+A little background:
 
-Google is slowly building out REST-based interfaces to the GAE services. These perform much better when called from the Flexible Runtimes. However, the REST interface to the datastore differs significantly from the ApiProxy interface and therefore is not compatible with Objectify.
+For most of the history of GAE there were only Standard Runtimes. These launch one JVM per instance and connect to GAE services through a special interface called an ApiProxy. Objectify v5 and prior uses this ApiProxy.
 
-If you want to use Objectify from a Flexible Runtime, you must use the API compatibility layer that Google provides. Performance will be inferior to calling the datastore REST API or using Objectify on the Standard Runtime, but it will work. Test behavior to see if it satisfies your use case.
-
-In the long run, Objectify will migrate to the new REST API and be usable from both the standard and flexible runtimes. However, the time for this is "not yet" - only a limited set of the GAE services are currently available via REST. Until it is possible to run a datastore transaction that enqueues a task via the REST API, the traditional ApiProxy is preferable for most applications.
+Google is slowly building out REST-based (and GRPC-based) interfaces to the GAE services. These perform much better when called from the Flexible Runtimes. However, the REST interface to the datastore differs significantly from the ApiProxy interface and required a rewrite of Objectify, which is v6.
 
 ## Why aren't my queries working properly?
 
