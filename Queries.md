@@ -3,7 +3,7 @@
 The Google App Engine datastore is fundamentally a key/value store.  However, by defining indexes on arbitrary fields, you can query for entities in a way almost reminiscent of an RDBMS.  There are some limitations:
 
   * Queries only return values in an index.  If an entity field is not indexed, queries on that field will return  no results.
-  * Queries without an ancestor() restriction are always weakly consistent.  Queries with an ancestor() restriction follow the `Objectify.consistency()` setting, which defaults to STRONG.
+  * Queries without an ancestor() restriction are always weakly consistent.  Queries with an ancestor() restriction are strongly consistent by default, but can be changed with `ofy().load().option(ReadConsistency.eventual())...`.
   * Queries without an ancestor() restriction cannot be used within a transaction.
 
 This document is not intended to be a comprehensive explanation of queries and indexes; only what you need to know to use Objectify.  You should read and understand the [GAE Documentation For Queries and Indexes](https://developers.google.com/appengine/docs/java/datastore/queries).
@@ -146,6 +146,7 @@ List<Car> cars = ofy().load().type(Car.class).filter("year >", 1999).list();
 List<Car> cars = ofy().load().type(Car.class).filter("year >=", 1999).list();
 List<Car> cars = ofy().load().type(Car.class).filter("year !=", 1999).list();
 List<Car> cars = ofy().load().type(Car.class).filter("year in", yearList).list();
+// Note that Objectify 6+ does not provide != or IN (this is not yet supported by the underlying Cloud SDK)
 
 // No operator means ==
 Car car = ofy().load().type(Car.class).filter("vin", "123456789").first().now();
@@ -267,11 +268,7 @@ protected void service(HttpServletRequest request, HttpServletResponse response)
 }
 ```
 
-## Embedded Classes
-
-The datastore does not natively index properties of `EmbeddedEntity`, the native representation for embedded objects. Objectify works around this by creating synthetic, indexed dot-separated fields in the top-level `Entity`. These fields are only used for queries; they are not used to load your POJO objects.
-
-### Indexing Embedded Classes
+## Indexing Embedded Classes
 
 As with normal entities, all fields within embedded classes are unindexed by default.  You can control this:
 
@@ -302,16 +299,6 @@ class EntityWithComplicatedIndexing {
 }
 ```
 
-If you persist one of these EntityWithComplicatedIndexing objects, you will find:
-
-| `alpha` | not indexed |
-|:--------|:------------|
-| `one.beta` | indexed     |
-| `one.two.gamma` | indexed     |
-| `one.two.delta` | not indexed |
-
-Note that `one.two.delta` is **not** indexed; the annotation on `LevelOne.two` overrides `LevelTwo`'s class default.
-
 ### Querying By Embedded Fields
 
 For any indexed field, you can query like this:
@@ -325,3 +312,21 @@ Filtering works for embedded collections just as it does for normal collections:
 ```java
 ofy().load().type(EntityWithEmbeddedCollection.class).filter("ones.two.bar =", "findthis");
 ```
+
+### Implementation Notes (v6 and later)
+
+Indexing and querying of embedded classes is natively supported by the datastore and the Cloud SDK, using the syntax above.
+
+### Implementation Notes (v5 and before)
+
+Using the old appengine SDK, datastore does not natively index properties of `EmbeddedEntity`, the native representation for embedded objects. Objectify v5 works around this by creating synthetic, indexed dot-separated fields in the top-level `Entity`. These fields are only used for queries; they are not used to load your POJO objects.
+
+If you persist one of the above `EntityWithComplicatedIndexing` objects, you will find:
+
+| `alpha` | not indexed |
+|:--------|:------------|
+| `one.beta` | indexed     |
+| `one.two.gamma` | indexed     |
+| `one.two.delta` | not indexed |
+
+Note that `one.two.delta` is **not** indexed; the annotation on `LevelOne.two` overrides `LevelTwo`'s class default.
