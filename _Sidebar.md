@@ -1,6 +1,6 @@
   * [[Home]]
   * [[Concepts]]
-  * User's Guide (Objectify v5)
+  * User's Guide (Objectify v5 and v6)
     * [[Setup]]
     * [[Entities]]
     * [[Basic Operations|BasicOperations]]
@@ -9,9 +9,10 @@
     * [[Lifecycle Callbacks|LifecycleCallbacks]]
     * [[Schema Migration|SchemaMigration]]
     * [[Caching]]
-    * [[Objectify With GWT|ObjectifyWithGWT]]
     * [[Caching Without Objectify|MemcacheStandalone]]
+    * [[Objectify With GWT|ObjectifyWithGWT]]
     * [[Annotation Reference|AnnotationReference]]
+    * [[Upgrading v5 to v6|UpgradeVersion5ToVersion6]]
     * [[Upgrading v4 to v5|UpgradeVersion4ToVersion5]]
     * [[Upgrading v3 to v4|UpgradeVersion3ToVersion4]]
   * [[Examples]]
