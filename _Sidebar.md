@@ -1,6 +1,6 @@
   * [[Home]]
   * [[Concepts]]
-  * User's Guide (Objectify v5 and v6)
+  * User's Guide (v5 and v6)
     * [[Setup]]
     * [[Entities]]
     * [[Basic Operations|BasicOperations]]
