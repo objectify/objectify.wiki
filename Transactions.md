@@ -10,9 +10,21 @@ A basic transaction looks like this:
 
 ```java
 import static com.googlecode.objectify.ObjectifyService.ofy;
+
+Thing th = ofy().transact(() -> {
+    Thing thing = ofy().load().key(thingKey).now();
+    thing.modify();
+    ofy().save().entity(thing);
+    return thing;
+});
+```
+
+In Java 7 without lambdas:
+```java
+import static com.googlecode.objectify.ObjectifyService.ofy;
 import com.googlecode.objectify.Work;
 
-// If you don't need to return a value, you can use VoidWork
+// If you don't need to return a value, you can use Runnable or VoidWork
 Thing th = ofy().transact(new Work<Thing>() {
     public Thing run() {
         Thing thing = ofy().load().key(thingKey).now();
@@ -39,19 +51,15 @@ Transaction contexts are inherited.  In this example, the inner `transact()` doe
 
 ```java
 public void doSomeWork() {
-    ofy().transact(new VoidWork() {
-        public void vrun() {
-            doSomeMoreWork();
-        }
+    ofy().transact(() -> {
+        doSomeMoreWork();
     });
 }
 
 public void doSomeMoreWork() {
-    ofy().transact(new VoidWork() {
-        public void vrun() {
-            // When called from doSomeWork(), executes in the original transaction context
-            // When called from outside a transaction, executes in a new transaction
-        }
+    ofy().transact(() -> {
+        // When called from doSomeWork(), executes in the original transaction context
+        // When called from outside a transaction, executes in a new transaction
     });
 }
 ```
@@ -61,12 +69,10 @@ This makes it easy to create modular bits of transactional logic that can be use
 If you need to suspend a transaction and begin a new one, use the `transactNew()` method:
 
 ```java
-ofy().transactNew(new VoidWork() {
-    public void vrun() {
-        Thing thing = ofy().load().key(thingKey).now();
-        thing.modify();
-        ofy().save().entity(thing);
-    }
+ofy().transactNew(() -> {
+    Thing thing = ofy().load().key(thingKey).now();
+    thing.modify();
+    ofy().save().entity(thing);
 });
 ```
 
@@ -79,14 +85,12 @@ There are often times in the middle of a transaction when you would like to make
 Objectify makes it easy to run operations outside of a transaction:
 
 ```java
-ofy().transact(new VoidWork() {
-    public void vrun() {
-        Thing thing = ofy().load().key(thingKey).get();
-        Other other = ofy().transactionless().load().key(thing.otherKey).now();
-        if (other.specialState) {
-            thing.modify();
-            ofy().save().entity(thing);
-        }
+ofy().transact(() -> {
+    Thing thing = ofy().load().key(thingKey).get();
+    Other other = ofy().transactionless(() -> ofy().load().key(thing.otherKey).now());
+    if (other.specialState) {
+        thing.modify();
+        ofy().save().entity(thing);
     }
 });
 ```
@@ -106,12 +110,10 @@ Transactions integrate correctly with Objectify's global memcache.  Reads and wr
 Objectify provides a method designed to facilitate EJB-like behavior:
 
 ```java
-ofy().execute(TxnType.REQUIRED, new VoidWork() {
-    public void vrun() {
-        Thing thing = ofy().load().key(thingKey).now();
-        thing.modify();
-        ofy().save().entity(thing);
-    }
+ofy().execute(TxnType.REQUIRED, () -> {
+    Thing thing = ofy().load().key(thingKey).now();
+    thing.modify();
+    ofy().save().entity(thing);
 });
 ```
 
@@ -188,15 +190,12 @@ public class TransactInterceptor implements MethodInterceptor {
         TxnType type = attr.value();
 
         try {
-            return ofy().execute(type, new Work<Object>() {
-                @Override
-                public Object run() {
-                    try {
-                        return inv.proceed();
-                    }
-                    catch (RuntimeException ex) { throw ex; }
-                    catch (Throwable th) { throw new ExceptionWrapper(th); }
+            return ofy().execute(type, () -> {
+                try {
+                    return inv.proceed();
                 }
+                catch (RuntimeException ex) { throw ex; }
+                catch (Throwable th) { throw new ExceptionWrapper(th); }
             });
         } catch (ExceptionWrapper ex) { throw ex.getCause(); }
     }
@@ -258,16 +257,13 @@ public class AppEngineTransactionManager {
 
     public Object transact(final ProceedingJoinPoint joinpoint) throws Throwable {
         try {
-            return ofy().transact(new Work<Object>() {
-		             
-                public Object run() {
-                    try {
-                        /** The methods will be executed in the transact() method*/
-                        return joinpoint.proceed();
-                    } catch (Throwable t) {
-                        /** Don't forget to wrap checked exceptions that go through the Work interface */
-                        throw new ExceptionWrapper(t);
-                    }
+            return ofy().transact(() -> {
+                try {
+                    /** The methods will be executed in the transact() method*/
+                    return joinpoint.proceed();
+                } catch (Throwable t) {
+                    /** Don't forget to wrap checked exceptions that go through the Work interface */
+                    throw new ExceptionWrapper(t);
                 }
             });
         } catch (ExceptionWrapper e) {
