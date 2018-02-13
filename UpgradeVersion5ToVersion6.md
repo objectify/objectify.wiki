@@ -4,7 +4,9 @@
 
 Objectify v6 attempts to preserve as much of the public API surface of v5 as possible, but uses a whole new Google-provided SDK to access the datastore. In cases where Objectify's API exposes SDK classes, or the new SDK has differing behavior, changes in your application may be required. These are catalogued below.
 
- * The default `ObjectifyFactory` uses the default environment credentials (ie, `DatastoreOptions.getDefaultInstance().getService()`. If you need to construct a special `Datastore`, you can pass this in to the `ObjectifyFactory` constructor. Call `ObjectifyService.setFactory(new ObjectifyFactory(mydatastore))`.
+ * You will need to call `ObjectifyService.init()`, possibly passing in a custom `ObjectifyFactory` instance. The previous behavior of starting out with a default `ObjectifyFactory` incurs a connection cost and may fail in environments which require a custom `DatastoreService`.
+
+ * The default `ObjectifyFactory` uses the default environment credentials (ie, `DatastoreOptions.getDefaultInstance().getService()`. If you need to construct a special `Datastore`, you can pass this in to the `ObjectifyFactory` constructor. Call `ObjectifyService.init(new ObjectifyFactory(mydatastore))`.
 
  * There's no longer an automatically provisioned memcache service. Objectify's memcache integration relies on the Spymemcached library to talk to a plain old memcached server running on a port/IP address. The default ObjectifyFactory constructor disables memcache (for now); pass in an explicit `MemcachedClient` to enable caching.
 
