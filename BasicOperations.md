@@ -47,22 +47,14 @@ Consistently using `ofy()` eliminates potential confusion when working with mult
 
 `Objectify` instances maintain immutable parameter state:
 
-  * The deadline at which datastore requests are timed out and aborted
-  * The consistency level for fetches
   * Whether or not to use a global (memcache) cache
+  * Whether or not writes are allowed outside of transactions
 
 Any given `Objectify` instance has immutable state, but methods can be called to create new `Objectify` instances with different parameters:
 
 ```java
-th = ofy().deadline(2).load().key(thingKey).now();
 th = ofy().cache(false).load().key(thingKey).now();
-th = ofy().deadline(2).cache(false).load().key(thingKey).now();
-th = ofy().load().key(thingKey).now();    // still has default deadline and cache policy
-
-// You can hold on to these immutable objects
-Objectify shortDeadline = ofy().deadline(2);
-th = shortDeadline.consistency(Consistency.EVENTUAL).load().key(thingKey).now();
-th = shortDeadline.load().key(thingKey).now();    // still has default of STRONG
+th = ofy().load().key(thingKey).now();    // still has default cache policy
 ```
 
 ### The Session Cache
