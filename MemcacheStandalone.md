@@ -1,5 +1,7 @@
 # Using memcache outside of Objectify
 
+**Note: This documentation is for v5 and prior. v6 can be used standalone as well but the API has changed. See the javadocs or ask on the google group for help. This documentation will be revised when Google's memcached offering stabilizes.**
+
 Objectify's write-through memcache can be used directly with the low level API, independent of the rest of Objectify.  You can use this to add caching behavior to apps built on the low level API or other datastore APIs that rely on the low level API.
 
 [[Caching]] documents how to use memcache with Objectify; this document assumes you are not using Objectify.  It assumes you are familiar with the [low level API](http://code.google.com/appengine/docs/java/datastore/).
