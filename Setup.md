@@ -2,9 +2,26 @@
 
 ## Add `objectify.jar` and `guava.jar` to your project
 
-If you are using [[Maven|MavenRepository]], all necessary transitive dependencies will be included in your project.
+If you are using [[Maven|MavenRepository]], all necessary transitive dependencies will be included in your project. If you are not using Maven, see the `<dependencies>` section in `pom.xml` for current required dependencies.
 
-If you are manually including jars, add `objectify-N.N.N.jar` and `guava-N.N.N.jar` to your project's WEB-INF/lib directory. [Google Guava](https://code.google.com/p/guava-libraries/) provides a number of incredibly useful classes that you should be using in your project anyways. Note: You want the regular guava jar, not the -gwt jar.
+## Initialize the `ObjectifyService` (required for v6+)
+
+Call `ObjectifyService.init()` in the bootstrap of your application; a servlet context listener is ideal. This is also a great place to register your POJO entity classes.
+
+```xml
+<listener>
+	<listener-class>com.example.YourBootstrapper</listener-class>
+</listener>
+```
+```java
+public class YourBootstrapper implements ServletContextListener {
+	public void contextInitialized(ServletContextEvent event) {
+		ObjectifyService.init();   // possibly passing in a custom ObjectifyFactory
+                ObjectifyService.register(YourEntity.class);
+		// etc...
+	}
+}
+```
 
 ## Enable `ObjectifyFilter` for your requests
 
