@@ -584,19 +584,8 @@ ObjectifyService.register(Motorcycle.class);
   * Registration must be done at application startup, before Objectify is used.
   * Registration must be single-threaded.  Do not register() from multiple threads.
   * All entity classes must be registered, including polymorphic subclasses.
-  * `@Embed` classes do not need to be registered.
+  * Embedded classes do not need to be registered unless they are polymorphic.
 
-We recommend that you register classes in a static initializer for something that is used at application startup.  For example:
-
-```java
-public class MyStartupServlet {
-    static {
-        ObjectifyService.register(Car.class);
-        ObjectifyService.register(Motorcycle.class);
-    }
-
-    ...the rest of your servlet
-}
-```
+We recommend that you register classes in a servlet context listener at application startup. An example is given in the [[Setup]] instructions.
 
 Because this registration process requires loading and introspecting classes, it adds a small delay to your application start time which is directly proportional to the number of classes you register.  While Objectify tries to minimize this delay by eschewing classpath-scanning, the delay is not entirely avoidable (classloading on appengine is very slow).  The best that can be said is that this delay is significantly shorter than the equivalent JDO/JPA delay.
