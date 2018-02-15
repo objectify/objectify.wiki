@@ -1,5 +1,12 @@
 # Release Notes
 
+## 6.0b1
+2017-02-15
+
+ * You must call one of the overloads of ObjectifyService.init() during your application bootstrap (see [[UpgradeVersion5ToVersion6]]). 
+ * Creating a key from a string now accepts both the old-style ("agblahblahzxcpvouaw") and new-style urlsafe strings. You can generate them with `Key.toUrlSafe()` and `Key.toLegacyUrlSafe()`.
+ * Added `ofy().load().option(...)` to allow manual control of read consistency.
+
 ## 5.1.22
 2018-01-29
 
