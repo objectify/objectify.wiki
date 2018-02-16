@@ -18,9 +18,9 @@ There are still some limitations to the Google Cloud SDK (and consequently, Obje
  * Memcached integration requires your own memecached server (no integrated GAE offering yet)
  * Performance may suffer; in particular, per-request latency
 
-However, Google has made it clear that the Cloud SDK is the path forward and is actively developing it. If you can live with these limitations, use Objectify v6.
+However, Google has made it clear that the Cloud SDK is the path forward and is actively developing it. If you can live with these limitations, use Objectify v6. This route is the most future-proof.
 
-On the other hand, we tried to make the transition from Objectify v5 to v6 as easy as possible. See the [[Upgrade Guide | UpgradeVersion5ToVersion6]]) and decide if you want to tackle it now or later. It's your call.
+On the other hand, we tried to make the transition from Objectify v5 to v6 as easy as possible. See the [[Upgrade Guide | UpgradeVersion5ToVersion6]] and decide if you want to tackle it now or later. It's your call.
 
 ## Why aren't my queries working properly?
 
