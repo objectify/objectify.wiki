@@ -10,6 +10,12 @@ Objectify v6 attempts to preserve as much of the public API surface of v5 as pos
 
  * There's no longer an automatically provisioned memcache service. Objectify's memcache integration relies on the Spymemcached library to talk to a plain old memcached server running on a port/IP address. The default ObjectifyFactory constructor disables memcache (for now); pass in an explicit `MemcachedClient` to enable caching.
 
+ * The Cloud SDK generates a new format for stringified keys (`key.toUrlSafe()`), which is something to be aware of if you store these keys in other databases (or user-bookmarked urls). To help, Objectify accepts either form when constructing keys with `Key.create(String)`. To generate one form or the other, call one of:
+   * `key.toUrlSafe()`, which looks like `partition_id+%7B%0A++project_id%3A+%22test-project%22%0A%7D%0Apath+%7B%0A++kind%3A+%22Thing%22%0A++id%3A+123%0A%7D%0A`
+   * `key.toLegacyUrlSafe()`, which looks like `ag1zfnZvb2Rvb2R5bmUwcgcLEgFCGAEM`
+
+ * The memcached serialization format for Objectify v5 and v6 differ. You can run v5 and v6 in parallel against the same datastore, but not the same memcached. Not that you could anyways; there is not currently a Cloud SDK interface to the memcached service!
+
  * Java serialization of Objectify's `Key<?>` and `Ref<?>` classes is not compatible between v5 and v6. If you `@Serialize` structures that contain fields of these types, you will have problems. Objectify's `Key<?>` is just a wrapper for the SDK's `Key`, and that is now a totally different class.
 
  * `ObjectifyFactory.allocateIdRange()` has been removed. There is no longer an explicit range-allocation function in the SDK. You can still allocate ids (and blocks of ids) using `allocateId()` and `allocateIds()`.
