@@ -1,7 +1,5 @@
 # Upgrading Objectify v5 to v6
 
-**This document will probably change significantly through the v6 alpha releases**. Consider it a work-in-progress.
-
 Objectify v6 attempts to preserve as much of the public API surface of v5 as possible, but uses a whole new Google-provided SDK to access the datastore. In cases where Objectify's API exposes SDK classes, or the new SDK has differing behavior, changes in your application may be required. These are catalogued below.
 
  * You will need to call `ObjectifyService.init()`, possibly passing in a custom `ObjectifyFactory` instance. The previous behavior of starting out with a default `ObjectifyFactory` incurs a connection cost and may fail in environments which require a custom `DatastoreService`.
