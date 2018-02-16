@@ -1,14 +1,26 @@
 # Frequently Asked Questions
 
+## What happened between Objectify v5 and v6?
+
+For most of the history of Google App Engine there were only Standard Runtimes. These launch one JVM per instance and connect to GAE services through a special proprietary interface called an ApiProxy. Objectify v5 uses this ApiProxy. This is the "Google App Engine SDK" and has maven dependencies like `appengine-api-1.0-sdk.jar`.
+
+Google is in the process of replacing this proprietary interface with standards-based (REST and GRPC) interfaces to cloud services. This is the new "Google Cloud SDK" which can be used from both outside and inside GAE Standard. This required a rewrite of Objectify, which is v6.
+
 ## Can I use Objectify from a GAE Flexible Runtime?
 
 Yes. Use Objectify v6.
 
-A little background:
+## I am using GAE Standard. Should I use Objectify v5 or v6?
 
-For most of the history of GAE there were only Standard Runtimes. These launch one JVM per instance and connect to GAE services through a special interface called an ApiProxy. Objectify v5 and prior uses this ApiProxy.
+There are still some limitations to the Google Cloud SDK (and consequently, Objectify v6) that you may wish to consider:
 
-Google is slowly building out REST-based (and GRPC-based) interfaces to the GAE services. These perform much better when called from the Flexible Runtimes. However, the REST interface to the datastore differs significantly from the ApiProxy interface and required a rewrite of Objectify, which is v6.
+ * Not yet any way to enqueue tasks as part of a datastore transaction
+ * Memcached integration requires your own memecached server (no integrated GAE offering yet)
+ * Performance may suffer; in particular, per-request latency
+
+However, Google has made it clear that the Cloud SDK is the path forward and is actively developing it. If you can live with these limitations, use Objectify v6.
+
+On the other hand, we tried to make the transition from Objectify v5 to v6 as easy as possible. See the [[Upgrade Guide | UpgradeVersion5ToVersion6]]) and decide if you want to tackle it now or later. It's your call.
 
 ## Why aren't my queries working properly?
 
