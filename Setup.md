@@ -25,6 +25,26 @@ public class YourBootstrapper implements ServletContextListener {
 }
 ```
 
+## Initialising the ObjectifyService to work with emulator (APPLIES TO V6)
+Objectify may require you to install the Datastore Emulator, you can do this via
+```
+gcloud components install cloud-datastore-emulator
+
+gcloud beta emulators datastore start --host-port=localhost:8484
+```
+
+This will set up a datastore instance locally and allow you to interact with it. Within the objectify initialisation, you may also want to specify the target instance for the ObjectifyService to use
+
+```
+ObjectifyService.init(new ObjectifyFactory(
+    DatastoreOptions.newBuilder()
+        .setHost("http://localhost:8484")
+        .setProjectId("my-project")
+        .build()
+        .getService()
+));
+```
+
 ## Enable `ObjectifyFilter` for your requests
 
 Objectify requires a filter to clean up any thread-local transaction contexts and pending asynchronous operations that remain at the end of a request.  Add this to your WEB-INF/web.xml:
