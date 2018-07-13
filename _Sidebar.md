@@ -15,6 +15,7 @@
     * [[Upgrading v5 to v6|UpgradeVersion5ToVersion6]]
     * [[Upgrading v4 to v5|UpgradeVersion4ToVersion5]]
     * [[Upgrading v3 to v4|UpgradeVersion3ToVersion4]]
+    * [[Utilising-Objectify-Outside-of-Context]]
   * [[Examples]]
   * [API Javadoc](http://www.javadoc.io/doc/com.googlecode.objectify/objectify)
   * [[Release Notes|ReleaseNotes]]
