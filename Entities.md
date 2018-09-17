@@ -303,7 +303,7 @@ Polymorphism applies to embedded objects exactly as it does to top level `@Entit
 Subclasses of polymorphic objects are stored with two additional, hidden synthetic properties:
 
   * _^d_ holds a discriminator value for the concrete class type.  This defaults to the class shortname but can be modified with the `@Subclass(name="Alternate")` annotation.
-  * _^i_ holds an indexed list of all the discriminators relavant to a class; for example a Cat would have [["Mammal", "Cat]].  Note that **subclasses are not indexed by default**.  See below.
+  * _^i_ holds an indexed list of all the discriminators relavant to a class; for example a Cat would have [["Mammal", "Cat"]].  Note that **subclasses are not indexed by default**.  See below.
 
 The indexed property is what allows polymorphic queries to work.  It also means that you cannot simply change your hierarchy arbitrarily and expect queries to continue to work as expected - you may need to re-save() all affected entities to rewrite the indexed field.
 
