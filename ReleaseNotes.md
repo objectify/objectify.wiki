@@ -1,5 +1,17 @@
 # Release Notes
 
+## 6.0.2
+2018-09-20
+
+ * Fix NPE when loading a collection field which has been previously stored as `null` in an entity (outside of Objectify).
+
+## 6.0.1
+2018-08-08
+
+ * Fix error when trying to fetch more than 1000 keys at a time
+ * Expose transaction handle
+ * Better exception when an error occurs deserializing a `@Serialize` field
+
 ## 6.0
 2018-04-06
 
