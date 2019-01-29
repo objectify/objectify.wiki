@@ -1,5 +1,11 @@
 # Release Notes
 
+## 6.0.3
+2019-01-29
+
+ * Fix `ofy().load().ids(long...)` autoboxing problem.
+ * Better error handling when reading old-style GAE string keys.
+
 ## 6.0.2
 2018-09-20
 
