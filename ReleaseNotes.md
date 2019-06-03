@@ -1,5 +1,10 @@
 # Release Notes
 
+## 6.0.4
+2019-06-03
+
+ * Explicit support for [[Namespaces]]
+
 ## 6.0.3
 2019-01-29
 
