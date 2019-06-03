@@ -65,3 +65,7 @@ If you save an entity with a null value for its `@Namespace` field, Objectify de
  1. The datastore default namespace (usually `""`).
 
 When you load that entity, it will always have a concrete namespace - potentially `""` (the empty string).
+
+### More Examples
+
+See [these test cases](https://github.com/objectify/objectify/blob/master/src/test/java/com/googlecode/objectify/test/NamespaceTests.java)
