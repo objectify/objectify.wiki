@@ -10,6 +10,7 @@
     * [[Schema Migration|SchemaMigration]]
     * [[Caching]]
     * [[Caching Without Objectify|MemcacheStandalone]]
+    * [[Namespaces]]
     * [[Objectify With GWT|ObjectifyWithGWT]]
     * [[Annotation Reference|AnnotationReference]]
     * [[Upgrading v5 to v6|UpgradeVersion5ToVersion6]]
