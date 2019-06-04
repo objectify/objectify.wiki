@@ -6,7 +6,7 @@ If you want to use namespaces anyway, Objectify supports them.
 
 ## Objectify v5
 
-In the legacy GAE environment supported by Objectify v5, 'namespace' had no API footprint except for a thread-local `NamespaceManager`. Your to use a namespace, you would write code like this:
+In the legacy GAE environment supported by Objectify v5, 'namespace' had no API footprint except for a thread-local `NamespaceManager`. To use a namespace, you would write code like this:
 
 ```java
 final previous = NamespaceManager.get();
