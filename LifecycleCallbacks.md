@@ -27,3 +27,5 @@ class MyEntity extends MyEntityBase {
 ```
 
 **Caution**: You can't update @Id or @Parent fields in a @OnSave callback.
+
+**Also**: If you load an entity multiple times in the same session, the `@OnLoad` callback will be called only once - subsequent loads just retrieve the POJO from the session cache.
