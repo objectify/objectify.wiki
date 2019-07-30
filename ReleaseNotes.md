@@ -1,5 +1,11 @@
 # Release Notes
 
+## 5.1.23
+2019-07-29
+
+ * Allow some control over `MemcacheService` instantiation.
+ * Minor performance improvements.
+
 ## 6.0.4
 2019-06-03
 
