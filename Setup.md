@@ -131,3 +131,6 @@ Hint: You don't need to copy jar files manually and making lib map under WEB-INF
 ## Building Objectify From Source
 
 If you would like to build Objectify from source, see [[ContributingToObjectify]].
+
+## Using Objectify v6 in Junit tests
+To initialize the local datastore and objectify, copy the LocalDatastoreExtension and the ObjectifyExtension from com.googlecode.objectify.test.util. Then extend your testcase with `@ExtendWith({LocalDatastoreExtension.class, ObjectifyExtension.class})`. Then register your classes and translators, or modify your ObjectifyExtension to register the classes.
