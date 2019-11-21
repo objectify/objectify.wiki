@@ -41,4 +41,6 @@ Objectify v6 attempts to preserve as much of the public API surface of v5 as pos
 
  * Blobs can be indexed in the new SDK. In the old SDK, instructions to index a `Blob` were simply ignored; in the new SDK, the instruction is respected - but you'll get an error if you exceed 1500 bytes. Note that this applies to `@Serialize` fields as well.
 
+ * In embedded maps, you cannot use keys containing dots, those have special meaning in the new API. If you must have dots in your keys, you can use an `@Stringify` Stringifier to escape them
+
  * Nearly every internal API in Objectify has changed in some way, including the `Translator` APIs. If it isn't obvious what you need to do, ask on the Objectify google group.
