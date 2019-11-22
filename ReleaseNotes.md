@@ -1,5 +1,10 @@
 # Release Notes
 
+## 6.0.5
+2019-11-21
+
+ * Add support for `java.time.Instant`
+
 ## 5.1.23
 2019-07-29
 
