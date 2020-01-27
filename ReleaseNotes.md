@@ -1,5 +1,13 @@
 # Release Notes
 
+## 6.0.6
+2020-01-27
+
+ * Fixed a bug that might "forget" the setting of `ofy().cache(false)` or `ofy().namespace(...)` in queries
+ * Fixed several places that `ofy().namespace()` was being ignored (notably, when saving entities).
+ * Automatically batch requests that exceed datastore request count limits (ie, 1000 reads or 500 writes).
+ * Removed some long-deprecated methods.
+
 ## 6.0.5
 2019-11-21
 
