@@ -18,6 +18,9 @@ Objectify v6 attempts to preserve as much of the public API surface of v5 as pos
 
  * `ObjectifyFactory.allocateIdRange()` has been removed. There is no longer an explicit range-allocation function in the SDK. You can still allocate ids (and blocks of ids) using `allocateId()` and `allocateIds()`.
 
+
+ * `ofy().transactionless().load...` has been changed. Now its ofy().transactionless(() -> ofy().load()...).
+
  * `ofy().consistency(Consistency.EVENTUAL).load()...` uses an SDK enum that no longer exists. The new code is `ofy().load().option(ReadOption.eventualConsistency())...`.
 
  * `ofy().deadline(blah)` has been removed. The new SDK does not offer this ability; if you want to change connection behavior, use the SDK `DatastoreOptions` to construct a special `Datastore` and pass it to the `ObjectifyFactory`.
