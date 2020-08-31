@@ -1,5 +1,11 @@
 # Release Notes
 
+## 6.0.7
+2020-08-31
+
+ * Improve the error message when loading data that is incompatible with the Java schema
+ * Handle namespaces in legacy urlsafe string keys
+
 ## 6.0.6
 2020-01-27
 
