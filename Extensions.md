@@ -3,12 +3,6 @@
 There are a number of extensions to Objectify developed by third-parties. This wiki will need to be updated
 if/when these projects are migrated elsewhere due to Google Code's demise:
 
-## Spring
-
-The objectify-appengine-spring plugin integrates Objectify with Spring, providing automatic classpath scanning.
-
-https://github.com/marceloverdijk/objectify-appengine-spring
-
 ## Gaelyk and Groovy
 
 This is a plugin that provides support for Objectify in Gaelyk applications.  Gaelyk is a toolkit for using Groovy on Appengine.
