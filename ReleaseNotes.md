@@ -1,5 +1,10 @@
 # Release Notes
 
+## 5.1.25
+2021-04-23
+
+ * Don't raise exceptions when memcache unreachable
+
 ## 6.0.7
 2020-08-31
 
