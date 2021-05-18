@@ -128,6 +128,35 @@ Hint:After Project Sync, Build->Clean Project then
 after Backend Run (local), check in file explorer your project data structure YourProject\backend\build\exploded-app\WEB-INF\lib if it contains right dependency jars.
 
 Hint: You don't need to copy jar files manually and making lib map under WEB-INF (gradle will do it for you).
+
+## Google Cloud Functions Setup
+Simple example code:
+```java
+import com.google.cloud.functions.HttpFunction;
+import com.google.cloud.functions.HttpRequest;
+import com.google.cloud.functions.HttpResponse;
+import com.googlecode.objectify.ObjectifyService;
+
+import java.io.Closeable;
+import java.util.List;
+
+public class MyCloudFunction implements HttpFunction {
+
+    static {
+        ObjectifyService.init();
+        ObjectifyService.register(MyEntity.class);
+    }
+
+    @Override
+    public void service(HttpRequest request, HttpResponse response) throws Exception {
+        try (Closeable closeable = ObjectifyService.begin()) {
+            final List<MyEntity> list = ObjectifyService.ofy().load().type(MyEntity.class).list();
+            ...
+        }
+    }
+
+}
+```
 ## Building Objectify From Source
 
 If you would like to build Objectify from source, see [[ContributingToObjectify]].
