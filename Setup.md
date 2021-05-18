@@ -130,7 +130,7 @@ after Backend Run (local), check in file explorer your project data structure Yo
 Hint: You don't need to copy jar files manually and making lib map under WEB-INF (gradle will do it for you).
 
 ## Google Cloud Functions Setup
-Simple example code:
+First setup the Google Datastore access then use this simple example code:
 ```java
 import java.util.List;
 import java.io.Closeable;
