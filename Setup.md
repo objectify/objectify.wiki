@@ -132,13 +132,12 @@ Hint: You don't need to copy jar files manually and making lib map under WEB-INF
 ## Google Cloud Functions Setup
 Simple example code:
 ```java
-import com.google.cloud.functions.HttpFunction;
+import java.util.List;
+import java.io.Closeable;
 import com.google.cloud.functions.HttpRequest;
+import com.google.cloud.functions.HttpFunction;
 import com.google.cloud.functions.HttpResponse;
 import com.googlecode.objectify.ObjectifyService;
-
-import java.io.Closeable;
-import java.util.List;
 
 public class MyCloudFunction implements HttpFunction {
 
