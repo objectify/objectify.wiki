@@ -304,13 +304,13 @@ class EntityWithComplicatedIndexing {
 For any indexed field, you can query like this:
 
 ```java
-ofy().load().type(EntityWithEmbedded.class).filter("one.two.bar =", "findthis");
+ofy().load().type(EntityWithEmbedded.class).filter("one.two.gamma =", "findthis");
 ```
 
 Filtering works for embedded collections just as it does for normal collections:
 
 ```java
-ofy().load().type(EntityWithEmbeddedCollection.class).filter("ones.two.bar =", "findthis");
+ofy().load().type(EntityWithEmbeddedCollection.class).filter("ones.two.gamma =", "findthis");
 ```
 
 ### Implementation Notes (v6 and later)
