@@ -30,7 +30,7 @@ All code submissions should be well-commented and include Junit5 unit tests.
 
 Junit5 tests can be run from your IDE.
 
-All tests are expected to pass.
+All tests on master are expected to pass.
 
 ## Submitting Code
 
