@@ -28,7 +28,10 @@ All code submissions should be well-commented and include Junit5 unit tests.
 
 ## Running Unit Tests
 
-Junit5 tests can be run from your IDE.
+Junit5 tests can be run from your IDE, or `mvn test`. You will need two things running on your system:
+
+ * Google's [cloud datstore emulator](https://cloud.google.com/datastore/docs/tools/datastore-emulator)
+ * memcached
 
 All tests on master are expected to pass.
 
