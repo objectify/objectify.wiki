@@ -1,5 +1,16 @@
 # Release Notes
 
+## 6.0.8
+2022-09-27
+
+ * Add support for not-equal filters (`!=`)
+ * Add support for in and not-in filters (`IN`, `!IN`)
+ * Add support for composite filters (`.filter(Filter)`). OR support will be enabled as soon as it is available in the underlying Google SDK.
+ * Add `.stream()` method to queries (eg, `ofy().load().type(Foo.class).stream().map(...`)
+ * Remove deprecated `Key.getString()` and `Key.toWebSafeString()` methods (use `toUrlSafe()` instead)
+ * Change `Key.getId()` to return `Long` instead of `long`. It was documented to return 0 when not numeric, but actually threw NPE. Now returns null.
+ * Address a potential race condition when using memcached (issue #451)
+
 ## 5.1.25
 2021-04-23
 
