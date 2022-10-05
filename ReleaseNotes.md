@@ -10,6 +10,9 @@
  * Remove deprecated `Key.getString()` and `Key.toWebSafeString()` methods (use `toUrlSafe()` instead)
  * Change `Key.getId()` to return `Long` instead of `long`. It was documented to return 0 when not numeric, but actually threw NPE. Now returns null.
  * Address a potential race condition when using memcached (issue #451)
+ * Accommodate namespaces in the `toLegacyUrlSafe()` value
+
+WARNING: The `toLegacyUrlSafe()` value changes slightly in this version to allow for namespaces. Even if you don't specify a namespace, the generated string is now a couple chars longer than it was before. Old-style strings can be read by the new code, but byte-for-byte equality comparisons on the string values will fail.
 
 ## 5.1.25
 2021-04-23
