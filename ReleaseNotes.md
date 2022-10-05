@@ -1,5 +1,10 @@
 # Release Notes
 
+## 6.0.9
+2022-10-05
+
+ * Fixed the `.toLegacySafe()` format to exactly match the values returned by 6.0.7 (and prior) when you are not using namespaces.
+
 ## 6.0.8
 2022-09-27
 
@@ -12,7 +17,7 @@
  * Address a potential race condition when using memcached (issue #451)
  * Accommodate namespaces in the `toLegacyUrlSafe()` value
 
-WARNING: The `toLegacyUrlSafe()` value changes slightly in this version to allow for namespaces. Even if you don't specify a namespace, the generated string is now a couple chars longer than it was before. Old-style strings can be read by the new code, but byte-for-byte equality comparisons on the string values will fail.
+WARNING: The `toLegacyUrlSafe()` value changed slightly in this version to allow for namespaces, even if you aren't using namespaces. We recommend you use 6.0.9 instead, which fixes this issue.
 
 ## 5.1.25
 2021-04-23
