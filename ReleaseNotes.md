@@ -3,7 +3,7 @@
 ## 6.0.9
 2022-10-05
 
- * Fixed the `.toLegacySafe()` format to exactly match the values returned by 6.0.7 (and prior) when you are not using namespaces.
+ * Fix the `.toLegacySafe()` format to exactly match the values returned by 6.0.7 (and prior) when you are not using namespaces.
 
 ## 6.0.8
 2022-09-27
