@@ -38,8 +38,10 @@ Instead of passing three parameters around all the time, the datastore wraps the
 The native Datastore `Key` class is simple and untyped, like the native `Entity` class.  Objectify provides a generified `Key` that carries type information:
 
 ```
-Key<Car> rootKey = Key.create(Car.class, 959);
-Key<Car> keyWithParent = Key.create(parent, Car.class, 959);
+import static com.googlecode.objectify.ObjectifyService.key;
+
+Key<Car> rootKey = key(Car.class, 959);
+Key<Car> keyWithParent = key(parent, Car.class, 959);
 ```
 
 In Objectify, you define your object as a Java class with a mandatory identifier (Long, long, or String) and an optional parent.  However, when you look up or reference your object, you do so by _Key_.  In fact, you can (and should) batch together a variety of requests into a single call, even if it will fetch many different kinds of objects:
@@ -58,8 +60,8 @@ Map<Long, Car> cars = ofy().load().type(Car.class).ids(959, 911, 944, 924);
 By the way, `Key` is used for relationship references as well.  Remember that value that defines a parent entity?  The type of this parent is `Key`:
 
 ```
-// One of the overloads for static method Key.create():
-public static <T> Key<T> create(Key<?> parent, Class<? extends T> kindClass, long id) { ... }
+// One of the overloads for static method ObjectifyService.key():
+public static <T> Key<T> key(Key<?> parent, Class<? extends T> kindClass, long id) { ... }
 ```
 
 When you create relationships to other entities in your system, the type of the entity relationship should be `Key`.
@@ -103,10 +105,10 @@ Objectify's [[Transactions]] are specifically designed to make this process easy
 
 ### Transaction Limitations
 
-When you execute a datastore operation, you will either be in a [transaction](http://code.google.com/appengine/docs/java/datastore/transactions.html) or you will not.  If you execute within a transaction:
+When you execute a datastore operation, you will either be in a [transaction](https://cloud.google.com/datastore/docs/concepts/transactions) or you will not.  If you execute within a transaction:
 
   * Each EG you touch via get/put/delete/query enlists that EG in the transaction.
-    * You can enlist up to 25 EGs, but single-EG transactions are fastest
+    * You can enlist multiple EGs, but single-EG transactions are fastest
   * Queries must include an ancestor which defines the EG in which to search.  You cannot query _across_ EGs at all, not even in XG transactions.
   * There are some quirks at the low-level API:  For example, get()s and query()s will see the datastore "frozen in time" and will not reflect updates even _within the transaction_.  Objectify hides this behavior from you; subsequent fetches will see the same data seen (or updated) previously.
     * Note that since queries are always run inside of GAE, indexes (ie, filtering operations) always appear to be frozen in time - Objectify can't hide this.
