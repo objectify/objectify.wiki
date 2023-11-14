@@ -3,10 +3,9 @@
 The Google App Engine datastore is fundamentally a key/value store.  However, by defining indexes on arbitrary fields, you can query for entities in a way almost reminiscent of an RDBMS.  There are some limitations:
 
   * Queries only return values in an index.  If an entity field is not indexed, queries on that field will return  no results.
-  * Queries without an ancestor() restriction are always weakly consistent.  Queries with an ancestor() restriction are strongly consistent by default, but can be changed with `ofy().load().option(ReadConsistency.eventual())...`.
   * Queries without an ancestor() restriction cannot be used within a transaction.
 
-This document is not intended to be a comprehensive explanation of queries and indexes; only what you need to know to use Objectify.  You should read and understand the [GAE Documentation For Queries and Indexes](https://developers.google.com/appengine/docs/java/datastore/queries).
+This document is not intended to be a comprehensive explanation of queries and indexes; only what you need to know to use Objectify.  You should read and understand the [Google Documentation For Queries](https://cloud.google.com/datastore/docs/concepts/queries).
 
 ## Defining Indexes
 
