@@ -107,12 +107,12 @@ Example...
 
 ```java
 ofy().save().entity(makeSomeObject()).now();
-ofy().getDatastore().put(makeSomeLowLevelEntity());
+ofy().factory().datastore().put(makeSomeLowLevelEntity());
 ```
 
 Yes you can! With a few caveats...
 
   * The direct-datastore put() will bypass the session cache.  If the session cache already held a value for that key, subsequent a load() from the Objectify instance will produce the (now incorrect) cached value.
-  * The global cache will remain consistent as long as you obtain the DatastoreService from ofy().getDatastore(); if you get it directly from DatastoreServiceFactory it will bypass Objectify's global (memcache) cache.
+  * The global cache will remain consistent as long as you obtain the `Datastore` from ObjectifyFactory.datastore(); if you get it directly from the google SDK it will bypass Objectify's global (memcache) cache.
 
 You're free to interleave Objectify and Low-Level API calls.
