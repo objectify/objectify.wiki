@@ -69,7 +69,7 @@ class Car {
 }
 ```
 
-Any class which is not recognized as a [core value type](http://code.google.com/appengine/docs/java/datastore/dataclasses.html#Core_Value_Types) or a special Objectify type (like `Key<?>`) will be broken down into its component fields and stored natively as an [EmbeddedEntity](https://developers.google.com/appengine/docs/java/javadoc/com/google/appengine/api/datastore/EmbeddedEntity). There are no limitations on how deep you can nest embedded structures. Embedded classes are treated just like entities - they can be polymorphic and have lifecycle methods.
+Any class which is not recognized as a [core value type](https://cloud.google.com/datastore/docs/concepts/entities#properties_and_value_types) or a special Objectify type (like `Key<?>`) will be broken down into its component fields and stored natively as an embedded [Entity](https://cloud.google.com/java/docs/reference/google-cloud-datastore/latest/com.google.cloud.datastore.Entity). There are no limitations on how deep you can nest embedded structures. Embedded classes are treated just like entities - they can be polymorphic and have lifecycle methods.
 
 ### Embedding Entities
 
@@ -91,7 +91,7 @@ class Car {
 }
 ```
 
-This will **not** create a foreign key reference! This will _embed_ the `Person` entity in the `Car` entity. The key of the `Person` will be used as the native `Key` stored in the `EmbeddedEntity`. To create relationships between entities, see the later section on [Relationships](#relationships).
+This will **not** create a foreign key reference! This will _embed_ the `Person` entity in the `Car` entity. The key of the `Person` will be used as the native `Key` stored in the embedded entity. To create relationships between entities, see the later section on [Relationships](#relationships).
 
 ### `@Container` fields
 
@@ -117,12 +117,6 @@ class Car {
 In deeply nested structures, `@Container` fields will be populated with the first structure found going "up" that matches the correct type.
 
 `@Container` fields are not persisted in the native datastore. They are populated only when the entity is loaded.
-
-### Embedded Object Native Representation
-
-All embedded objects (both @Entity classes and vanilla classes) are stored as `EmbeddedEntity`.
-
-GAE does not natively support indexing of `EmbeddedEntity` fields. To allow you to query on embedded data, Objectify creates synthetic index properties in the top-level Entity objects. These are dot-separated property names used only for queries; they are not used to load your POJO objects.
 
 ## Collections
 
@@ -150,11 +144,11 @@ Arrays cannot be initialized in this manner.
 
 ### `byte[]`
 
-`byte[]` is treated specially - it is automatically converted to and from native [Blob](https://developers.google.com/appengine/docs/java/javadoc/com/google/appengine/api/datastore/Blob) representation in the datastore. Other arrays of number types (including Byte[.md](.md)) are stored natively as collections.
+`byte[]` is treated specially - it is automatically converted to and from native [Blob](https://cloud.google.com/java/docs/reference/google-cloud-datastore/latest/com.google.cloud.datastore.Blob) representation in the datastore. Other arrays of number types (including Byte) are stored natively as collections.
 
 ### Maps
 
-Objectify will store a `Map<String, ?>` as an `EmbeddedEntity` in the datastore:
+Objectify will store a `Map<String, ?>` as an embedded [Entity](https://cloud.google.com/java/docs/reference/google-cloud-datastore/latest/com.google.cloud.datastore.Entity) in the datastore:
 
 ```java
 import com.googlecode.objectify.annotation.Entity;
@@ -167,7 +161,7 @@ class Car {
 }
 ```
 
-The value can be any type that can be persisted as a field, including basic types, embedded objects, and collections. Note that because this is stored as `EmbeddedEntity`, which is based on a `HashMap`, ordering of map values is unpredictable - even if your field is of type `LinkedHashMap`.
+The value can be any type that can be persisted as a field, including basic types, embedded objects, and collections. Note that because this is stored as `Entity`, which is based on a `HashMap`, ordering of map values is unpredictable - even if your field is of type `LinkedHashMap`.
 
 #### `@Stringify`
 
@@ -226,7 +220,7 @@ class Car {
 }
 ```
 
-The `serviceHistory` field will be stored natively as a `List<EmbeddedEntity>`. When Objectify loads this field, it will use the `Mapper` to obtain a key for each object and store the entry in the map.
+The `serviceHistory` field will be stored natively as a `List<Entity>`. When Objectify loads this field, it will use the `Mapper` to obtain a key for each object and store the entry in the map.
 
 The value of this map can be any type that can be persisted by Objectify.
 
@@ -381,7 +375,7 @@ A relationship is simply a key stored as a field in an entity.  Objectify provid
 
 There are two different Key classes in Objectify:
 
-  1. `com.google.appengine.api.datastore.Key`, usually referred to as `Key`
+  1. `com.google.cloud.datastore.Key`, usually referred to as `Key`
   1. `com.googlecode.objectify.Key`, usually referred to as `Key<?>`
 
 **1** is the native datastore `Key` class used by the low-level API.  It is the "one true Key" because all datastore operations use this type; Objectify always converts to (or from) the native `Key`.  However, because this structure lacks generic type information, it should almost never appear in your code.
@@ -391,7 +385,7 @@ There are two different Key classes in Objectify:
 For all intents and purposes, these structures are equivalent.  For example, these two classes are **identical** in the datastore:
 
 ```java
-import com.google.appengine.api.datastore.Key;
+import com.google.cloud.datastore.Key;
 
 @Entity
 class Thing {
@@ -479,15 +473,13 @@ class Car {
     @Load Ref<Person> driver;    // Person is an @Entity
 
     public Person getDriver() { return driver.get(); }
-    public void setDriver(Person value) { driver = Ref.create(value); }
+    public void setDriver(Person value) { driver = ObjectifyService.ref(value); }
 }
 ```
 
 #### Additional Ref<?> Considerations
 
 `Ref<?>` is a reference to a key, but does not itself hold an instance to an entity. `Ref<?>`s link to the current session; calling `get()` loads the referenced entity out of the session (loading from the datastore if necessary). Think of them as "live" connections to the datastore; if you load a `Ref<?>`, then `ofy().delete()` the referenced entity, the next call to `Ref<?>.get()` will return null.
-
-There is an exception to this: If you serialize a `Ref<?>` (either with Java serialization or GWT-RPC), it becomes a "dead" holder of the referenced entity.
 
 ### @Parent Relationships
 
@@ -516,14 +508,14 @@ Each Car entity is part of the parent owner's entity group.  Important things to
 
   * There can only be one `@Parent` field in a class!
   * Along with the `@Id` and kind, the `@Parent` field defines the key (identity) of the entity.
-    * Construct a key to the car like this:  `Key.create(ownerKey, Car.class, carId)`
+    * Construct a key to the car like this:  `ObjectifyService.key(ownerKey, Car.class, carId)`
   * The name of the field is irrelevant and can be changed at any time without modifying stored data.
   * The `@Parent` field can be `Key`, `Key<?>`, or `Ref<?>`.
   * @Load annotations work with `Ref<?>`s.  As a bonus, the parent will be loaded in the same batch as the initial load.
 
 Note that this example is an inappropriate use of the @Parent entity; if a car were to be sold to a new owner, you would need to delete the Car and create a new one.  It is often better to use simple nonparent key references even when there is a conceptual parent-child or owner-object relationship; in that case you could simply change the owner.
 
-**VERY IMPORTANT**: **If you load() an entity, change the `@Parent` field, and save() the entity, you will create a new entity**.  The old entity (with the old parent) will still exist.  You cannot simply change the value of a `@Parent` field.  This is a fundamental aspect of the appengine datastore; `@Parent` values form part of an entity's identity.
+**VERY IMPORTANT**: **If you load() an entity, change the `@Parent` field, and save() the entity, you will create a new entity**.  The old entity (with the old parent) will still exist.  You cannot simply change the value of a `@Parent` field.  This is a fundamental aspect of the datastore; `@Parent` values form part of an entity's identity.
 
 ### One-To-Many Relationships
 
@@ -566,8 +558,7 @@ public class Employee {
 Iterable<Employee> subordinates = ofy().load().type(Employee.class).filter("manager", fred);
 ```
 
-  * This is a query and therefore weakly consistent.
-  * You cannot use this query inside of a transaction.
+  * You must issue a separate query for each employee; you cannot batch-fetch the managers of many employees at once.
   * Queries are less cache-friendly than direct key references.
 
 The decision of which approach to take will depend heavily on the shape of your data and what queries you need to perform.
@@ -588,4 +579,4 @@ ObjectifyService.register(Motorcycle.class);
 
 We recommend that you register classes in a servlet context listener at application startup. An example is given in the [[Setup]] instructions.
 
-Because this registration process requires loading and introspecting classes, it adds a small delay to your application start time which is directly proportional to the number of classes you register.  While Objectify tries to minimize this delay by eschewing classpath-scanning, the delay is not entirely avoidable (classloading on appengine is very slow).  The best that can be said is that this delay is significantly shorter than the equivalent JDO/JPA delay.
+Because this registration process requires loading and introspecting classes, it adds a small delay to your application start time which is directly proportional to the number of classes you register.
