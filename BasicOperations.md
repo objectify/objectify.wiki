@@ -6,13 +6,13 @@ All datastore operations begin with an instance of `Objectify`.  An `Objectify` 
 
   * A transaction context, if present
   * A cache of entity objects loaded in the current session
-  * Parameters for deadline, consistency setting, and caching
+  * Parameters for caching, namespace
 
 **An `Objectify` instance should be used from a single thread only.**  It is a cheap throwaway object that represents a session of activity.  Typically you will re-use a single instance through a request, except when you begin transactions.
 
 ### Obtaining an `Objectify` Instance
 
-The preferred way to obtain an `Objectify` instance is to call a static method:
+The preferred way to obtain an `Objectify` instance is to call a static method on `ObjectifyService`:
 
 ```java
 Thing th = ObjectifyService.ofy().load().key(thingKey).now();
@@ -26,7 +26,7 @@ import static com.googlecode.objectify.ObjectifyService.ofy;
 Thing th = ofy().load().key(thingKey).now();
 ```
 
-`ObjectifyService.ofy()` will always return the correct instance for your thread and transaction context and provides you with an "always available" persistence context without having to pass extra parameters to your business methods.  The instance returned by `ofy()` will change when you enter and exit transactions.  Be sure to install the `ObjectifyFilter` so that the last instance is cleaned up at the end of a request.
+`ObjectifyService.ofy()` will always return the correct instance for your thread and transaction context and provides you with an "always available" persistence context without having to pass extra parameters to your business methods.  The instance returned by `ofy()` will change when you enter and exit transactions.
 
 As a general practice, we recommend **_not_** holding on to `Objectify` instance variables:
 
@@ -71,34 +71,31 @@ ofy().clear();
 
 ## Loading
 
-`Objectify` provides a variety of ways to load entities from the datastore.  They all begin with a command chain started by `load()`.  Note that all operations are asynchronous until you manifest an actual entity POJO; all the `Map`, `List`, and `Result` interfaces hide the asynchrony.
+`Objectify` provides a variety of ways to load entities from the datastore.  They all begin with a command chain started by `load()`.
 
 This covers the type of requests that all translate into a get-by-key in the datastore.  For another way to load data, see [[Queries]].
 
 ```java
-// Simple key fetch, always asynchronous
+// Simple key fetch
 Result<Thing> th = ofy().load().key(thingKey);
-
-// Usually you don't need async, so call through the Ref<?>
-Thing th =      ofy().load().key(thingKey).now();         // return null if not found
-Thing th =      ofy().load().key(thingKey).safe();        // throws NotFoundException
+Thing th = ofy().load().key(thingKey).now();         // return null if not found
+Thing th = ofy().load().key(thingKey).safe();        // throws NotFoundException
 
 Result<Thing> th = ofy().load().entity(entity);  // Equivalent to ofy().load().key(get_key_of(entity));
 Result<Thing> th = ofy().load().value(rawKey);   // Accepts anything key-like; Key, Key<?>, Ref<?>, etc.
 
-// Multi get is async, hides asynchrony behind Map interface
 Map<Key<Thing>, Thing> ths = ofy().load().keys(thingKey1, thingKey2, thingKey3);	
 Map<Key<Thing>, Thing> ths = ofy().load().keys(iterableOfKeys);	
 // There are also entities() and values() methods
 
 // Fetching by id - this is really just syntactic sugar for get-by-key
 Result<Thing> th = ofy().load().type(Thing.class).id(123L);
-Thing th =      ofy().load().type(Thing.class).id(123L).now();
+Thing th = ofy().load().type(Thing.class).id(123L).now();
 
 // With a parent
 Result<Thing> th = ofy().load().type(Thing.class).parent(par).id(123L);
 
-// Batch get, asynchrony is hidden behind Map
+// Batch get
 Map<Long, Thing> ths = ofy().load().type(Thing.class).ids(123L, 456L, 789L);
 ```
 
