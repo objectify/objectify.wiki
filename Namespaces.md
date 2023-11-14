@@ -31,13 +31,19 @@ try (final Closeable ignored = NamespaceManager.set(nextNamespace)) {
 Alternatively, you can create `Key`s with explicit namespaces and you can define entity POJOs with explicit namespaces. Some example code:
 
 ```java
-final Key<Thing> key1 = Key.create("someNamespace", Thing.class, 123L);
+final Key<Thing> key1 = ObjectifyService.key("someNamespace", Thing.class, 123L);
 
 @Entity
 public class Thing {
     @Namespace String namespace;
     @Id Long id;
 }
+```
+
+You can also specify namespaces for specific queries/actions:
+
+```java
+ofy().namespace("someNamespace").load().type(Foo.class).id(123);
 ```
 
 ### Gotchas
