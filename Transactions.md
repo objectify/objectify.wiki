@@ -99,6 +99,7 @@ ofy().execute(TxnType.REQUIRED, () -> {
 
 The `TxnType` enum provides the common [EJB transaction attributes](http://en.wikipedia.org/wiki/Enterprise_JavaBeans#Transactions):
 
+| TxnType | Explanation |
 |:----------|:--------------------------------------------------------------------------------------|
 | MANDATORY | If not already in a transaction, throw an exception.  Otherwise, use the transaction. |
 | REQUIRED  | If there is already a transaction in progress, use it.  If not, start a new transaction. |
