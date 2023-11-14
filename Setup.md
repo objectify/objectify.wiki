@@ -57,6 +57,18 @@ ObjectifyService.run(() -> {
 });
 ```
 
+Alternatively: 
+
+```java
+import static com.googlecode.objectify.ObjectifyService.ofy;
+
+try (Closable session = ObjectifyService.begin()) {
+    // Do some work with Objectify
+    Foo foo = ofy().load().type(Foo.class).id(123).now();
+    ...
+}
+```
+
 Sessions are thread-local state. `ObjectifyService.ofy()` will return an Objectify command instance appropriate to the current transaction context.
 
 ### Sessions using a Filter
