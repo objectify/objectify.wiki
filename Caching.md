@@ -12,7 +12,7 @@ The session cache is enabled automatically.  The global memcache requires an exp
 The session cache, as it sounds, is associated with a specific request session.  When you obtain and begin using an `Objectify` instance, the session keeps track of all entities that have been loaded in this session.
 
   * The session cache holds your **specific entity object instances**.  If you `load()` the same entity, you will receive the exact same Java entity object instance.
-  * The session cache is local to the `Objectify` instance.  If you start a new session (via `ObjectifyFactory.open()`), it will have a separate cache.  If you use the thread-local `ObjectifyService.ofy()` method, the session cache will "just work" appropriately.  You should avoid calling `open()` directly from your code unless you know exactly what you are doing!
+  * The session cache is local to the `Objectify` instance.  If you start a new session (via `ObjectifyService.begin()` or `run()`), it will have a separate cache.  If you use the thread-local `ObjectifyService.ofy()` method, the session cache will "just work" appropriately.
   * A get-by-key operation (single or batch) for a cached entity will return the entity instance **without** a call to the datastore or even to the memcache (if the global cache is enabled).  The operation is a simple hashmap lookup.
   * A query operation will return cached entity instances, however the (potentially expensive) call to the datastore will still be made.
   * The session cache is **not** thread-safe.  You should never share an `Objectify` instance between threads.
@@ -54,7 +54,7 @@ What you should know about the global cache:
   * Writes (`save()` and `delete()`) clear cache entries. Loads read and (on miss) populate the cache.  Performance is only improved on read-heavy applications.
   * Negative results are cached as well as positive results.
   * Transactional reads bypass the cache.  Only successful commits modify the cache.
-  * You can define an expiration time for each entity in the annotation: `@Cache(expirationSeconds=600)`.  By default entities will be cached until memory pressure (or an 'incident' in the datacenter) evicts them.
+  * You can define an expiration time for each entity in the annotation: `@Cache(expirationSeconds=600)`.  By default entities will be cached until memory pressure evicts them.
   * You can disable the global cache for an operation:  `ofy().cache(false).load()...`
   * The global cache works in concert with the session cache.
     * Remember:  The session cache caches entity Java object instances, the global cache caches entity data.
@@ -82,8 +82,7 @@ Why is this useful?  Because if we perform keys-only queries followed by get-by-
 Objectify is smart enough to take care of this for you.  It will automatically convert queries to hybrid queries when:
 
   * There is an explicit type() defined, and the type has a `@Cache` annotation
-  * Caching is not disabled for the query (ie `ofy().cache(false)`
-  * The consistency level is set to STRONG (the default)
+  * Caching is not disabled for the query (ie `ofy().cache(false)`)
 
 You can explicitly enable or disable this behavior like this:
 
@@ -108,5 +107,3 @@ ObjectifyService.init(new ObjectifyFactory(mySpymemcachedClient));
 See the Spymemcached documentation for how to properly construct a memcached client.
 
 If you do not explicitly provide a memcached client, memcache is disabled in Objectify.
-
-This documentation will expand if/when Google offers a memcached service for Cloud SDK customers.
