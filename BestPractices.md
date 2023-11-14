@@ -59,6 +59,8 @@ Objectify does not index anything by default; you must explicitly request it wit
 
 # Interesting discussions related to Objectify
 
+Note: These are hopelessly out of date.
+
   * IBM developerWorks' _Twitter Mining with Objectify-Appengine_, [part 1](http://www.ibm.com/developerworks/java/library/j-javadev2-13/index.html) and [part 2](http://www.ibm.com/developerworks/java/library/j-javadev2-14/index.html)
 
   * [Review of Objectify/Twig/SimpleDS](http://borglin.net/gwt-project/?page_id=604)
