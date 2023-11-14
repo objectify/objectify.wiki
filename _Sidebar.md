@@ -21,7 +21,6 @@
   * [[Release Notes|ReleaseNotes]]
   * [[Best Practices|BestPractices]]
   * [[Frequently Asked Questions|FrequentlyAskedQuestions]]
-  * [[Maven Repository|MavenRepository]]
   * [[Extensions]]
   * [[Contributing To Objectify|ContributingToObjectify]]
   * [[User's Guide|v4-UsersGuide]] (Objectify v4)
