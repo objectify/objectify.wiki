@@ -1,6 +1,6 @@
   * [[Home]]
   * [[Concepts]]
-  * User's Guide (v5 and v6)
+  * User's Guide
     * [[Setup]]
     * [[Entities]]
     * [[Basic Operations|BasicOperations]]
