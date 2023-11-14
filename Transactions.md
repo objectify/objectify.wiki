@@ -2,7 +2,7 @@
 
 Transactions are where Objectify departs most significantly from the patterns set by the Low-Level API and JDO/JPA.  Objectify's transactions are inspired by [EJB](http://en.wikipedia.org/wiki/Enterprise_JavaBeans) and [NDB](https://developers.google.com/appengine/docs/python/ndb/transactions) transactions: Designed to allow modular, convenient transactional logic with a minimum of boilerplate.
 
-You should familiarize yourself with the [GAE Transactions](https://developers.google.com/appengine/docs/java/datastore/transactions) documentation.
+You should familiarize yourself with the [Datastore Transactions](https://cloud.google.com/datastore/docs/concepts/transactions) documentation.
 
 ## Basic Transactions
 
@@ -19,31 +19,11 @@ Thing th = ofy().transact(() -> {
 });
 ```
 
-In Java 7 without lambdas:
-```java
-import static com.googlecode.objectify.ObjectifyService.ofy;
-import com.googlecode.objectify.Work;
-
-// If you don't need to return a value, you can use Runnable or VoidWork
-Thing th = ofy().transact(new Work<Thing>() {
-    public Thing run() {
-        Thing thing = ofy().load().key(thingKey).now();
-        thing.modify();
-        ofy().save().entity(thing);
-        return thing;
-    }
-});
-```
-
 Note that all pending async operations are automatically completed at the end of a transaction.
 
 ### Idempotence
 
 **Work MUST be idempotent.**  A variety of conditions, including `ConcurrentModificationException`, can cause a transaction to retry.  If you need to limit the number of times a transaction can be tried, use `transactNew(int, Work)`.
-
-### Cross-Group Transactions
-
-Objectify requires no special flags to enable cross-group transactions.  If you access more than one entity group in a transaction, the transaction with be an XG transaction.  If you do access only one, it is not.  The standard limit of 25 EGs applies to all transactions.
 
 ### Transaction Inheritance
 
@@ -80,7 +60,7 @@ The old transaction (if present) is suspended for the duration of the new transa
 
 ### Escaping Transactions
 
-There are often times in the middle of a transaction when you would like to make a datastore request outside of a transaction.  Perhaps you wish to make a query without an ancestor(), or perhaps you wish to load an entity without enlisting it in a XG transaction.
+There are often times in the middle of a transaction when you would like to make a datastore request outside of a transaction.  Perhaps you wish to make a query without an ancestor(), or perhaps you wish to load an entity without enlisting it in the original transaction.
 
 Objectify makes it easy to run operations outside of a transaction:
 
@@ -119,8 +99,8 @@ ofy().execute(TxnType.REQUIRED, () -> {
 
 The `TxnType` enum provides the common [EJB transaction attributes](http://en.wikipedia.org/wiki/Enterprise_JavaBeans#Transactions):
 
-| MANDATORY | If not already in a transaction, throw an exception.  Otherwise, use the transaction. |
 |:----------|:--------------------------------------------------------------------------------------|
+| MANDATORY | If not already in a transaction, throw an exception.  Otherwise, use the transaction. |
 | REQUIRED  | If there is already a transaction in progress, use it.  If not, start a new transaction. |
 | REQUIRES\_NEW | If there is already a transaction in progress, suspend it.  Always start a new transaction. |
 | SUPPORTS  | If there is a transaction in progress, use it.  Otherwise, execute without a transaction. |
@@ -131,7 +111,7 @@ You will probably not use this method directly.  However, you can easily use it 
 
 ## Transactions with Guice
 
-Using Guice AOP you can place EJB-like annotations on methods and eliminate all the `new Work<Blah>() {...`} boilerplate:
+Using Guice AOP you can place EJB-like annotations on methods and eliminate the `transact()` boilerplate:
 
 ```java
 public class Worker {
