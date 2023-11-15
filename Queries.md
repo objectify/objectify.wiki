@@ -140,12 +140,12 @@ Queries are a type of load() operation:
 ```java
 import static com.googlecode.objectify.ObjectifyService.ofy;
 
-// Operators are >, >=, <, <=, in, !=, <>, =, ==
+// Operators are >, >=, <, <=, in, !in, !=, <>, =, ==
 List<Car> cars = ofy().load().type(Car.class).filter("year >", 1999).list();
 List<Car> cars = ofy().load().type(Car.class).filter("year >=", 1999).list();
 List<Car> cars = ofy().load().type(Car.class).filter("year !=", 1999).list();
 List<Car> cars = ofy().load().type(Car.class).filter("year in", yearList).list();
-// Note that Objectify 6+ does not provide != or IN (this is not yet supported by the underlying Cloud SDK)
+List<Car> cars = ofy().load().type(Car.class).filter("year !in", yearList).list();
 
 // No operator means ==
 Car car = ofy().load().type(Car.class).filter("vin", "123456789").first().now();
