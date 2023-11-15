@@ -12,6 +12,7 @@
     * [[Caching]]
     * [[Caching Without Objectify|MemcacheStandalone]]
     * [[Namespaces]]
+    * [[Multiple Datastores|MultipleDatastores]]
     * [[Annotation Reference|AnnotationReference]]
     * [[Upgrading v5 to v6|UpgradeVersion5ToVersion6]]
     * [[Upgrading v4 to v5|UpgradeVersion4ToVersion5]]
