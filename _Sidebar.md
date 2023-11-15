@@ -5,6 +5,7 @@
     * [[Entities]]
     * [[Basic Operations|BasicOperations]]
     * [[Queries And Indexes|Queries]]
+    * [[Aggregation Queries|AggregationQueries]]
     * [[Transactions]]
     * [[Lifecycle Callbacks|LifecycleCallbacks]]
     * [[Schema Migration|SchemaMigration]]
