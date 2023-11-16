@@ -22,15 +22,22 @@ Datastore `Key`s contain the datastore id. Consequently, to create an Objectify 
 
 What to call instead? First, if you are using `ObjectifyService`, you can call equivalent static methods on `ObjectifyService`:
 
-* `ObjectifyService.key(Class<?> kindClass, long id)`
-* `ObjectifyService.key(Class<?> kindClass, String name)`
-* etc...
+```java
+import static com.googlecode.objectify.ObjectifyService.key;
+
+Key<Thing1.class> key1 = key(Thing1.class, 123L);
+Key<Thing2.class> key2 = key(Thing2.class, "identifier");
+etc...
+```
 
 Alternatively, you can call the same `key()` methods on an `ObjectifyFactory` instance:
 
-* `myFactory.key(Class<?> kindClass, long id)`
-* `myFactory.key(Class<?> kindClass, String name)`
-* etc...
+```java
+ObjectifyFactory factory = // get the factory somehow
+Key<Thing1.class> key1 = factory.key(Thing1.class, 123L);
+Key<Thing2.class> key2 = factory.key(Thing2.class, "identifier");
+etc...
+```
 
 Note that two `Key.create()` methods remain, and will _not_ be deprecated:
 
