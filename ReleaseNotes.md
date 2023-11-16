@@ -1,5 +1,16 @@
 # Release Notes
 
+## 6.1.0
+2022-11-?
+
+ * Objectify is easier to use with multiple datastores. Several methods have been deprecated; see [[UpgradeVersion6ToVersion61]].
+ * Add support for OR queries in composite filters
+ * Make count() operations operate via server-side aggregation queries
+ * Add sum(), avg(), and aggregate() [aggregation queries|AggregationQueries]
+ * Add ofy().load().readTime() convenience method to perform queries with a [ReadOption.readTime()](https://cloud.google.com/java/docs/reference/google-cloud-datastore/latest/com.google.cloud.datastore.ReadOption.ReadTime)
+ * Add support for IN/!IN queries (technically this was already present; they were "enabled" by updating the google-cloud-datastore jar dependency).
+ * Example applications have been added at https://github.com/objectify/objectify-examples
+
 ## 6.0.9
 2022-10-05
 
