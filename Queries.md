@@ -187,7 +187,7 @@ Iterable<Car> query = ofy().load().type(Car.class).filter("vin >", "123456789");
 Iterable<Car> cars = ofy().load().type(Car.class).filter("vin >", "123456789").iterable();
 ```
 
-## Composite Filters
+### Composite Filters
 
 You can AND and OR queries together.
 
