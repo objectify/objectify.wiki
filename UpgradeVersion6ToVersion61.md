@@ -25,8 +25,8 @@ What to call instead? First, if you are using `ObjectifyService`, you can call e
 ```java
 import static com.googlecode.objectify.ObjectifyService.key;
 
-Key<Thing1.class> key1 = key(Thing1.class, 123L);
-Key<Thing2.class> key2 = key(Thing2.class, "identifier");
+Key<Thing1> key1 = key(Thing1.class, 123L);
+Key<Thing2> key2 = key(Thing2.class, "identifier");
 etc...
 ```
 
@@ -34,8 +34,8 @@ Alternatively, you can call the same `key()` methods on an `ObjectifyFactory` in
 
 ```java
 ObjectifyFactory factory = // get the factory somehow
-Key<Thing1.class> key1 = factory.key(Thing1.class, 123L);
-Key<Thing2.class> key2 = factory.key(Thing2.class, "identifier");
+Key<Thing1> key1 = factory.key(Thing1.class, 123L);
+Key<Thing2> key2 = factory.key(Thing2.class, "identifier");
 etc...
 ```
 
