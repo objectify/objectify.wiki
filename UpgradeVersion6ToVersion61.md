@@ -4,7 +4,7 @@ The good news is that there are no major breaking API changes in this release. H
 
 In versions of Objectify prior to 6.1, the `ObjectifyService` class (and the singleton `ObjectifyFactory` it contains) was special. You _had_ to initialize the singleton, and certain methods (like some of the `Key.create()` overloads) relied on the singleton. This didn't make it impossible to use multiple `ObjectifyFactory`s (multiple datastores) in a single application, but it made it difficult.
 
-Objectify 6.1 eliminates inbound references to the `ObjectifyService` class, rendering it optional. It's still the easiest way to use Objectify and the Objectify documentation will continue to use its static methods. But as of v6.1, `ObjectifyService` nothing more than a container for an `ObjectifyFactory`.
+Objectify 6.1 eliminates inbound references to the `ObjectifyService` class, rendering it optional. `ObjectifyService` is still the easiest way to use Objectify and the Objectify documentation will continue to use its static methods. But as of v6.1, `ObjectifyService` nothing more than a container for an `ObjectifyFactory`.
 
 The consequences:
 
