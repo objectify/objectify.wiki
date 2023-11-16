@@ -187,6 +187,19 @@ Iterable<Car> query = ofy().load().type(Car.class).filter("vin >", "123456789");
 Iterable<Car> cars = ofy().load().type(Car.class).filter("vin >", "123456789").iterable();
 ```
 
+## Composite Filters
+
+You can AND and OR queries together.
+
+```java
+import static com.googlecode.objectify.cmd.Filter.greaterThan;
+import static com.googlecode.objectify.cmd.Filter.lessThan;
+import static com.googlecode.objectify.cmd.Filter.or;
+
+Filter yearRange = and(lessThan("year", 1999), greaterThan("year", 2005));
+List<Car> cars = ofy().load().type(Car.class).filter(yearRange).list();
+```
+
 ## Polymorphism
 
 Queries are polymorphic.  However, you must index `@Subclass` as described in [[Entity Polymorphism|Entities#Native_Representation]]:
