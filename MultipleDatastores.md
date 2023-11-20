@@ -69,7 +69,7 @@ public class DoSomeDatastoreStuff {
 
     private static final ObjectifyFactory RIGHT;
     static {
-        Datastore right = DatastoreOptions.newBuilder().setDatabaseId("left").build().getService();
+        Datastore right = DatastoreOptions.newBuilder().setDatabaseId("right").build().getService();
         RIGHT = new ObjectifyFactory(right);
         RIGHT.register(RightThing.class);
     }
