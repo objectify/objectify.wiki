@@ -196,7 +196,7 @@ import static com.googlecode.objectify.cmd.Filter.greaterThan;
 import static com.googlecode.objectify.cmd.Filter.lessThan;
 import static com.googlecode.objectify.cmd.Filter.or;
 
-Filter yearRange = and(lessThan("year", 1999), greaterThan("year", 2005));
+Filter yearRange = or(lessThan("year", 1999), greaterThan("year", 2005));
 List<Car> cars = ofy().load().type(Car.class).filter(yearRange).list();
 ```
 
