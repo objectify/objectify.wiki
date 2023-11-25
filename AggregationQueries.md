@@ -15,8 +15,10 @@ final long count = ofy().load().type(Thing.class).count();
 You can sum or average by fields in an entity:
 
 ```java
-final double sum = ofy().load().type(Thing.class).sum("aNumericField");
 final double avg = ofy().load().type(Thing.class).avg("aNumericField");
+
+final double sum = ofy().load().type(Thing.class).sum("aNumericField");     // floating-point
+final long sum2 = ofy().load().type(Thing.class).sumLong("aNumericField");  // integer
 ```
 
 ## Generalized aggregation
