@@ -1,7 +1,7 @@
 # Release Notes
 
 ## 6.1.0
-2022-11-?
+2022-11-27
 
  * Objectify is easier to use with multiple datastores. Several methods have been deprecated; see [[UpgradeVersion6ToVersion61]].
  * Add support for OR queries in composite filters
