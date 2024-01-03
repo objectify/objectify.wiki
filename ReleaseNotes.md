@@ -1,7 +1,12 @@
 # Release Notes
 
+## 6.1.1
+2024-01-03
+
+ * Remove recently introduced constraint preventing ObjectifyService.init() from being called more than once. You shouldn't do this in application code, but it's common for tests.
+
 ## 6.1.0
-2022-11-27
+2023-11-27
 
  * Objectify is easier to use with multiple datastores. Several methods have been deprecated; see [[UpgradeVersion6ToVersion61]].
  * Add support for OR queries in composite filters
