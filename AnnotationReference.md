@@ -100,7 +100,7 @@ class Employee {
   * Placed on a field or the single parameter to a method
   * Requires one value, the name of a property in the datastore to load into the field.
   * Example:  `@AlsoLoad("whatThisFieldUsedToBeCalled")`
-  * Causes the field to be loaded from an alternate name in the underlying datastore
+  * Causes the field to be loaded from an alternate name (alias) in the underlying datastore
   * If placed on the parameter to a method that takes a single parameter, the method will be called with the datastore value
   * Can be used on multiple fields; they will all receive the loaded value.
 
