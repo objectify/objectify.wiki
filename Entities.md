@@ -142,6 +142,8 @@ If you initialize collections like this, Objectify will clear and recycle the co
 
 Arrays cannot be initialized in this manner.
 
+Note that empty collections are not persisted in the underlying datastore entities. Nor are null collections (though collections can contain nulls). If you load an entity whose underlying collection property has a null value (created, say, by the cloud SDK) then the null will be ignored (leaving your pre-initialized collection as-is).
+
 ### `byte[]`
 
 `byte[]` is treated specially - it is automatically converted to and from native [Blob](https://cloud.google.com/java/docs/reference/google-cloud-datastore/latest/com.google.cloud.datastore.Blob) representation in the datastore. Other arrays of number types (including Byte) are stored natively as collections.
