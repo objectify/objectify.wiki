@@ -1,5 +1,12 @@
 # Release Notes
 
+## 6.1.2
+2024-07-23
+ * Fix issue loading collection properties when nulls are set in the field outside of Objectify (which doesn't store nulls for empty or null collections).
+ * Add more situations when Objectify is allowed to automatically retry transactions.
+ * Fix some code what was supposed to randomly delay retries, but wasn't.
+ * When retrying a transaction, pass the old transaction handle to the underlying cloud sdk.
+
 ## 6.1.1
 2024-01-03
 
