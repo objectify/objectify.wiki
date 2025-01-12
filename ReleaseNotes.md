@@ -1,5 +1,13 @@
 # Release Notes
 
+## 6.1.3
+2025-01-11
+ * Add OpenTelemetry support (spans around most datastore interactions)
+ * Add support for read only transactions
+ * Add support for point-in-time (snapshot) queries
+ * Add support for query explain()
+ * Respect NamespaceManager when running aggregation queries
+
 ## 6.1.2
 2024-07-23
  * Fix issue loading collection properties when nulls are set in the field outside of Objectify (which doesn't store nulls for empty or null collections).
