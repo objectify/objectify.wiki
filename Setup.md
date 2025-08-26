@@ -66,7 +66,7 @@ Alternatively:
 ```java
 import static com.googlecode.objectify.ObjectifyService.ofy;
 
-try (Closable session = ObjectifyService.begin()) {
+try (Closeable session = ObjectifyService.begin()) {
     // Do some work with Objectify
     Foo foo = ofy().load().type(Foo.class).id(123).now();
     ...
