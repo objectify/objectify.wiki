@@ -1,5 +1,9 @@
 # Release Notes
 
+## 6.1.4
+2026-17-12
+ * Add support for Valkey. See [ValkeyCacheService.java](https://github.com/objectify/objectify/blob/master/src/main/java/com/googlecode/objectify/cache/valkey/ValkeyCacheService.java)
+
 ## 6.1.3
 2025-01-11
  * Add OpenTelemetry support (spans around most datastore interactions)
